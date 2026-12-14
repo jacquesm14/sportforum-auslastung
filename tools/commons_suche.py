@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sucht frei lizenzierte Bilder auf Wikimedia Commons und lädt Vorschaubilder nach candidates/."""
-import json, os, urllib.parse, urllib.request
+import json, os, time, urllib.parse, urllib.request
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "sportforum-auslastung/1.0 (https://github.com/jacquesm14/sportforum-auslastung)"}
@@ -23,8 +23,13 @@ def main():
         if q.startswith("File:"):
             titel = [q]
         else:
-            res = get({"action": "query", "format": "json", "list": "search", "srsearch": q,
-                       "srnamespace": 6, "srlimit": 40})
+            for versuch in range(6):
+                res = get({"action": "query", "format": "json", "list": "search", "srsearch": q,
+                           "srnamespace": 6, "srlimit": 40})
+                if "error" not in res:
+                    break
+                time.sleep(8 * (versuch + 1))
+            time.sleep(4)
             titel = [r["title"] for r in res.get("query", {}).get("search", [])]
             if not titel:
                 print("Antwort:", json.dumps(res)[:600])
