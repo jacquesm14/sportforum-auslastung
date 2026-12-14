@@ -42,9 +42,9 @@
   .meta { font-family: var(--sans); font-size: 13px; color: var(--tinte-2); }
   .erwartung { margin: 12px 0 0; font-size: 17px; }
   .erwartung b { font-weight: 600; color: var(--akzent); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 6px; }
-  .chips button { font-family: var(--sans); font-size: 14px; font-weight: 500; min-width: 40px; min-height: 36px;
-                  padding: 0 10px; border-radius: 18px; border: 1px solid var(--linie);
+  .chips { display: flex; gap: 5px; margin: 22px 0 6px; }
+  .chips button { font-family: var(--sans); font-size: 14px; font-weight: 500; flex: 1 1 0; min-width: 0; min-height: 38px;
+                  padding: 0; border-radius: 18px; border: 1px solid var(--linie);
                   background: var(--grund-2); color: var(--tinte); cursor: pointer; }
   .chips button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: #F4F4F2; }
   .uhr { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -287,7 +287,7 @@
     const wdHeute = new Date().getDay();
     const basis = tage.filter(t => t.wd === wdHeute && t.key !== heuteKey);
     const { werte: avgHeute } = mittel(basis);
-    const s = jetztSlot();
+    const s = letzter && letzter.key === heuteKey ? Math.round(letzter.min / SLOT_MIN) % SLOTS : jetztSlot();
     const e = document.getElementById("erwartung");
     if (basis.length && avgHeute[s] !== null) {
       const diff = letzter && letzter.key === heuteKey ? letzter.wert - avgHeute[s] : null;
