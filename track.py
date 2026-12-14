@@ -12,7 +12,7 @@ def fetch():
                                  headers={"User-Agent": "Mozilla/5.0 (auslastung-tracker)",
                                           "Cache-Control": "no-cache"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        return r.read().decode("utf-8", "replace")
+        return r.read().decode("utf-8-sig", "replace").lstrip("\ufeff")
 
 def main():
     text = fetch()
@@ -21,7 +21,7 @@ def main():
     for rec in csv.reader(text.strip().splitlines(), delimiter=";"):
         if len(rec) < 4:
             continue
-        sid, name, count, stamp = rec[:4]
+        sid, name, count, stamp = (x.strip().lstrip("\ufeff") for x in rec[:4])
         src = datetime.datetime.strptime(stamp.strip(), "%d.%m.%Y %H:%M:%S").strftime("%Y-%m-%d %H:%M:%S")
         rows.append([now, src, sid, name, int(count)])
     if not rows:
