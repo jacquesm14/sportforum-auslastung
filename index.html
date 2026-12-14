@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sportforum – Auslastung</title>
-<meta name="theme-color" content="#DFF3FF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#06142A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#DFF3FF">
+<meta name="color-scheme" content="light only">
 <style>
   :root {
     --aero-himmel-1: #DFF3FF; --aero-himmel-2: #9CD3F5; --aero-blau: #1E6FD0; --aero-blau-tief: #0B3F8A;
@@ -21,19 +21,8 @@
     --schatten: 0 8px 24px rgba(10,40,80,.22), 0 1px 3px rgba(10,40,80,.18);
     --schrift: "Segoe UI", "Frutiger", "Myriad Pro", "Helvetica Neue", "Noto Sans", Arial, sans-serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --aero-glas: rgba(20,40,70,.55); --aero-glas-rand: rgba(160,210,255,.35);
-      --aero-text: #EAF4FF; --aero-text-2: #A9C3DC; --aero-linie: rgba(160,210,255,.18);
-      --reihe1: #5AA9FF; --reihe2: #7BD35A; --kontext: #4A6078; --plot: rgba(10,25,50,.5);
-      --akzent: #9ED0FF; --grund: #0C2D55;
-      --bg: radial-gradient(120% 60% at 50% 0%, rgba(90,169,255,.25), transparent 60%),
-            radial-gradient(80% 50% at 100% 100%, rgba(123,211,90,.15), transparent 70%),
-            linear-gradient(180deg, #06142A 0%, #0C2D55 100%);
-      --titelleiste: linear-gradient(180deg, rgba(120,180,240,.30) 0%, rgba(60,110,170,.20) 50%, rgba(20,50,90,.35) 51%, rgba(30,70,120,.35) 100%);
-    }
-  }
   @media (prefers-reduced-transparency: reduce) { :root { --aero-glas: rgba(255,255,255,.95); } }
+  :root { color-scheme: light only; }
   * { box-sizing: border-box; }
   html { background: #9CD3F5; }
   body { margin: 0 auto; max-width: 560px; color: var(--aero-text); font-family: var(--schrift); font-size: 16px; line-height: 1.45;
@@ -48,6 +37,13 @@
               background: repeating-conic-gradient(from 100deg, rgba(255,255,255,.55) 0deg 4deg, rgba(255,255,255,0) 4deg 13deg);
               -webkit-mask: radial-gradient(circle, #000 8%, transparent 62%); mask: radial-gradient(circle, #000 8%, transparent 62%); }
   .schwung { fill: none; stroke-linecap: round; }
+  .fisch { animation: schwimmen linear infinite; }
+  .f1 { animation-duration: 46s; --y: 705px; }
+  .f2 { animation-duration: 63s; animation-delay: -25s; --y: 760px; }
+  .f3 { animation-duration: 54s; animation-delay: -40s; --y: 735px; }
+  @keyframes schwimmen { from { transform: translate(460px, var(--y)) scaleX(1); } 49.9% { transform: translate(-60px, calc(var(--y) + 6px)) scaleX(1); }
+                         50% { transform: translate(-60px, calc(var(--y) + 6px)) scaleX(-1); } to { transform: translate(460px, var(--y)) scaleX(-1); } }
+  @media (prefers-reduced-motion: reduce) { .f1 { animation: none; transform: translate(90px, 705px); } .f2, .f3 { display: none; } }
   .huegel-hinten { fill: url(#gHuegel2); }
   .huegel-vorn { fill: url(#gHuegel1); }
   .blase { position: absolute; border-radius: 50%; bottom: -80px;
@@ -55,12 +51,6 @@
            animation: steigen linear infinite; }
   @keyframes steigen { from { transform: translate(0, 0); } 50% { transform: translate(18px, -55vh); } to { transform: translate(-6px, -115vh); } }
   @media (prefers-reduced-motion: reduce) { .blase { display: none; } }
-  @media (prefers-color-scheme: dark) {
-    .sonne { background: radial-gradient(circle, rgba(140,200,255,.35) 0%, rgba(90,169,255,.12) 25%, rgba(0,0,0,0) 60%); }
-    .strahlen { opacity: .08; }
-    .szene svg { opacity: .55; }
-    .blase { opacity: .45; }
-  }
   .kopfzeile { display: flex; align-items: baseline; justify-content: space-between; margin: 2px 4px 12px; }
   h1 { font-weight: 300; font-size: 32px; letter-spacing: -.3px; line-height: 1.1; margin: 0; color: var(--akzent); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
   .rubrik { font-size: 12px; color: var(--aero-text-2); margin: 0; }
@@ -126,15 +116,23 @@
       <defs>
         <linearGradient id="gSchwung1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#7FE0FF" stop-opacity="0"/></linearGradient>
         <linearGradient id="gSchwung2" x1="0" x2="1"><stop offset="0" stop-color="#B8F27A" stop-opacity="0"/><stop offset=".55" stop-color="#C9F7A0" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gWasser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD6F7" stop-opacity=".75"/><stop offset=".5" stop-color="#2FA3DE" stop-opacity=".7"/><stop offset="1" stop-color="#1A78C2" stop-opacity=".8"/></linearGradient>
+        <linearGradient id="gFisch1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24D"/><stop offset="1" stop-color="#F07A12"/></linearGradient>
+        <linearGradient id="gFisch2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FE8FF"/><stop offset="1" stop-color="#2A8FD6"/></linearGradient>
         <linearGradient id="gHuegel1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE05A"/><stop offset=".25" stop-color="#5DBB2E"/><stop offset="1" stop-color="#2E7D17"/></linearGradient>
         <linearGradient id="gHuegel2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5EE8E"/><stop offset="1" stop-color="#6DB843"/></linearGradient>
       </defs>
       <path class="schwung" d="M-60 520 C 80 420, 220 600, 470 430" stroke="url(#gSchwung1)" stroke-width="26" opacity=".55"/>
       <path class="schwung" d="M-60 560 C 120 470, 240 640, 470 480" stroke="url(#gSchwung1)" stroke-width="6" opacity=".8"/>
       <path class="schwung" d="M-40 610 C 110 540, 260 690, 460 560" stroke="url(#gSchwung2)" stroke-width="14" opacity=".6"/>
-      <path class="huegel-hinten" d="M-20 740 C 80 690, 180 700, 260 720 S 380 700, 420 690 L420 820 L-20 820 Z"/>
-      <path class="huegel-vorn" d="M-20 770 C 90 735, 200 745, 300 765 S 400 760, 420 750 L420 820 L-20 820 Z"/>
-      <path d="M10 772 C 100 742, 200 750, 300 768" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M-20 650 C 90 640, 200 660, 300 648 S 400 640, 420 646 L420 820 L-20 820 Z" fill="url(#gWasser)"/>
+      <path d="M-20 652 C 90 642, 200 662, 300 650 S 400 642, 420 648" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+      <g class="fisch f1"><path d="M0 0 C 10 -9, 26 -9, 34 0 C 26 9, 10 9, 0 0 Z M34 0 L44 -7 L42 0 L44 7 Z" fill="url(#gFisch1)"/><ellipse cx="14" cy="-3" rx="9" ry="2.6" fill="#fff" opacity=".7"/><circle cx="7" cy="-1" r="1.6" fill="#0B3F8A"/></g>
+      <g class="fisch f2"><path d="M0 0 C 8 -7, 20 -7, 26 0 C 20 7, 8 7, 0 0 Z M26 0 L34 -5 L32 0 L34 5 Z" fill="url(#gFisch2)"/><ellipse cx="11" cy="-2.4" rx="7" ry="2" fill="#fff" opacity=".7"/><circle cx="5" cy="-1" r="1.3" fill="#0B3F8A"/></g>
+      <g class="fisch f3"><path d="M0 0 C 7 -6, 17 -6, 22 0 C 17 6, 7 6, 0 0 Z M22 0 L29 -4 L27 0 L29 4 Z" fill="url(#gFisch1)"/><ellipse cx="9" cy="-2" rx="6" ry="1.7" fill="#fff" opacity=".7"/><circle cx="4" cy="-.8" r="1.1" fill="#0B3F8A"/></g>
+      <path class="huegel-hinten" d="M170 820 C 230 730, 320 690, 420 700 L420 820 Z"/>
+      <path class="huegel-vorn" d="M250 820 C 300 760, 360 742, 420 746 L420 820 Z"/>
+      <path d="M282 784 C 315 758, 360 746, 412 748" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
     </svg>
     <div class="blase" style="left:8%;width:34px;height:34px;animation-duration:38s;animation-delay:-6s"></div>
     <div class="blase" style="left:22%;width:16px;height:16px;animation-duration:29s;animation-delay:-20s"></div>
@@ -303,7 +301,7 @@
     defs.innerHTML = `<radialGradient id="gZiffer" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".92"/><stop offset=".8" stop-color="#E4F3FF" stop-opacity=".8"/><stop offset="1" stop-color="#BFE2FA" stop-opacity=".85"/></radialGradient>
       <linearGradient id="gRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#9CCDEF"/><stop offset="1" stop-color="#3A86C8"/></linearGradient>
       <linearGradient id="gGlanz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
-    const dunkel = matchMedia("(prefers-color-scheme: dark)").matches;
+    const dunkel = false;
     el("circle", { cx: C, cy: C, r: R1 + 4, fill: "none", stroke: "url(#gRing)", "stroke-width": 5, opacity: dunkel ? .5 : .9 });
     el("circle", { cx: C, cy: C, r: R1, fill: dunkel ? "var(--plot)" : "url(#gZiffer)" });
     // Gitter: Ringe
