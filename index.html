@@ -4,98 +4,133 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sportforum – Auslastung</title>
-<meta name="theme-color" content="#F4F4F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#DFF3FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06142A" media="(prefers-color-scheme: dark)">
 <style>
   :root {
-    --grund: #F4F4F2; --grund-2: #EDEDEB; --linie: #E6E6E4;
-    --tinte: #191918; --tinte-2: #6F6E6D;
-    --akzent: #014933; --reihe1: #006F4F; --reihe2: #4FBCF2; --kontext: #BEBEBC;
-    --rubrik: #9C3A4D;
-    --serif: "Crimson Pro", Georgia, serif;
-    --sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+    --aero-himmel-1: #DFF3FF; --aero-himmel-2: #9CD3F5; --aero-blau: #1E6FD0; --aero-blau-tief: #0B3F8A;
+    --aero-glas: rgba(255,255,255,.55); --aero-glas-rand: rgba(255,255,255,.85);
+    --aero-text: #1B2A3A; --aero-text-2: #4D6378; --aero-linie: rgba(30,70,120,.18);
+    --reihe1: #1E6FD0; --reihe2: #3C8F23; --kontext: #A9B8C6; --plot: rgba(255,255,255,.7);
+    --tinte: var(--aero-text); --tinte-2: var(--aero-text-2); --linie: var(--aero-linie);
+    --akzent: var(--aero-blau-tief); --grund: #FFFFFF;
+    --bg: radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.9), transparent 60%),
+          radial-gradient(80% 50% at 100% 100%, rgba(123,203,75,.35), transparent 70%),
+          linear-gradient(180deg, #DFF3FF 0%, #9CD3F5 55%, #7FC4EE 100%);
+    --titelleiste: linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.45) 50%, rgba(190,225,250,.45) 51%, rgba(220,240,255,.6) 100%);
+    --schatten: 0 8px 24px rgba(10,40,80,.22), 0 1px 3px rgba(10,40,80,.18);
+    --schrift: "Segoe UI", "Frutiger", "Myriad Pro", "Helvetica Neue", "Noto Sans", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --grund: #141619; --grund-2: #1E2126; --linie: #2A2E33;
-      --tinte: #F4F4F2; --tinte-2: #BEBEBC;
-      --akzent: #37906E; --reihe1: #00855F; --reihe2: #0CA0D8; --kontext: #4A4E54;
-      --rubrik: #C86172;
+      --aero-glas: rgba(20,40,70,.55); --aero-glas-rand: rgba(160,210,255,.35);
+      --aero-text: #EAF4FF; --aero-text-2: #A9C3DC; --aero-linie: rgba(160,210,255,.18);
+      --reihe1: #5AA9FF; --reihe2: #7BD35A; --kontext: #4A6078; --plot: rgba(10,25,50,.5);
+      --akzent: #9ED0FF; --grund: #0C2D55;
+      --bg: radial-gradient(120% 60% at 50% 0%, rgba(90,169,255,.25), transparent 60%),
+            radial-gradient(80% 50% at 100% 100%, rgba(123,211,90,.15), transparent 70%),
+            linear-gradient(180deg, #06142A 0%, #0C2D55 100%);
+      --titelleiste: linear-gradient(180deg, rgba(120,180,240,.30) 0%, rgba(60,110,170,.20) 50%, rgba(20,50,90,.35) 51%, rgba(30,70,120,.35) 100%);
     }
   }
+  @media (prefers-reduced-transparency: reduce) { :root { --aero-glas: rgba(255,255,255,.95); } }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--grund); color: var(--tinte); }
-  body { font-family: var(--serif); font-size: 17px; line-height: 1.4;
-         padding: max(16px, env(safe-area-inset-top)) 18px 32px; max-width: 560px; margin: 0 auto; }
-  .sans { font-family: var(--sans); font-feature-settings: "lnum" 1, "tnum" 1; }
-  .rubrik { font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: .08em;
-            text-transform: uppercase; color: var(--rubrik); margin: 0 0 4px; }
-  h1 { font-weight: 700; font-size: 28px; line-height: 1.1; margin: 0 0 14px; }
-  .hero { display: flex; align-items: flex-end; gap: 16px; border-top: 2px solid var(--akzent); padding-top: 10px; }
-  .zahl { font-weight: 600; font-size: 72px; line-height: .9; color: var(--akzent);
-          font-feature-settings: "lnum" 1, "tnum" 1; }
-  .hero-text { padding-bottom: 6px; }
-  .hero-text .l1 { font-size: 18px; }
-  .meta { font-family: var(--sans); font-size: 13px; color: var(--tinte-2); }
-  .erwartung { margin: 12px 0 0; font-size: 17px; }
-  .erwartung b { font-weight: 600; color: var(--akzent); }
-  .chips { display: flex; gap: 5px; margin: 22px 0 6px; }
-  .chips button { font-family: var(--sans); font-size: 14px; font-weight: 500; flex: 1 1 0; min-width: 0; min-height: 38px;
-                  padding: 0; border-radius: 18px; border: 1px solid var(--linie);
-                  background: var(--grund-2); color: var(--tinte); cursor: pointer; }
-  .chips button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: #F4F4F2; }
+  html { background: #9CD3F5; }
+  body { margin: 0 auto; max-width: 560px; color: var(--aero-text); font-family: var(--schrift); font-size: 16px; line-height: 1.45;
+         background: var(--bg); background-attachment: fixed; min-height: 100vh;
+         padding: max(14px, env(safe-area-inset-top)) 14px 28px; font-variant-numeric: tabular-nums; }
+  @media (min-width: 561px) { html { background: var(--bg); background-attachment: fixed; } body { background: none; } }
+  .kopfzeile { display: flex; align-items: baseline; justify-content: space-between; margin: 2px 4px 12px; }
+  h1 { font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0; color: var(--akzent); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+  .rubrik { font-size: 12px; color: var(--aero-text-2); margin: 0; }
+  .fenster { background: var(--aero-glas); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+             border: 1px solid var(--aero-glas-rand); border-radius: 14px; box-shadow: var(--schatten), inset 0 1px 0 rgba(255,255,255,.6);
+             overflow: hidden; margin-bottom: 14px; }
+  @supports not (backdrop-filter: blur(1px)) { .fenster { background: rgba(255,255,255,.88); } }
+  .fenster > .titel { padding: 7px 14px; font-weight: 600; font-size: 14px; color: var(--akzent);
+                      background: var(--titelleiste); border-bottom: 1px solid var(--aero-linie); }
+  .fenster > .inhalt { padding: 14px; }
+  .hero { display: flex; align-items: center; gap: 16px; }
+  .zahl { font-weight: 600; font-size: 68px; line-height: .95; color: var(--akzent); min-width: 1.2em; text-align: center;
+          padding: 4px 14px; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.25) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,.15) 100%);
+          border: 1px solid var(--aero-glas-rand); }
+  .hero-text .l1 { font-size: 17px; font-weight: 600; }
+  .meta { font-size: 13px; color: var(--aero-text-2); }
+  .erwartung { margin: 12px 0 0; font-size: 15px; }
+  .erwartung b { font-weight: 700; color: var(--akzent); }
+  .chips { display: flex; gap: 5px; margin: 0 0 10px; }
+  .chips button { font: 600 14px var(--schrift); flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0; border-radius: 999px; cursor: pointer;
+                  color: #0B3F8A; border: 1px solid #9DBAD6;
+                  background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FD 48%, #DCEAF7 52%, #EEF5FC 100%);
+                  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 3px rgba(10,60,140,.15); }
+  .chips button[aria-pressed="true"] { color: #fff; border-color: #0F4FA8; text-shadow: 0 1px 1px rgba(0,40,100,.45);
+                  background: linear-gradient(180deg, #8CC8FF 0%, #3E8FE6 48%, #1E6FD0 52%, #2A86E8 100%);
+                  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 6px rgba(10,60,140,.3); }
+  .chips button:focus-visible { outline: 3px solid #FFB000; outline-offset: 2px; }
   .uhr { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
-  .uhr text { font-family: var(--sans); font-feature-settings: "lnum" 1, "tnum" 1; }
-  .info { font-family: var(--sans); font-size: 14px; min-height: 22px; text-align: center; color: var(--tinte); }
-  .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-family: var(--sans);
-             font-size: 13px; color: var(--tinte-2); margin: 4px 0 18px; }
-  .legende span::before { content: ""; display: inline-block; width: 18px; height: 0; vertical-align: middle;
-                          margin-right: 6px; border-top: 2px solid var(--c); }
-  h2 { font-weight: 600; font-size: 20px; color: var(--akzent); margin: 22px 0 6px; }
+  .uhr text { font-family: var(--schrift); font-variant-numeric: tabular-nums; }
+  .info { font-size: 14px; min-height: 22px; text-align: center; font-weight: 600; }
+  .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 13px; color: var(--aero-text-2); margin: 4px 0 0; }
+  .legende span::before { content: ""; display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 3px solid var(--c); border-radius: 2px; }
   ul.ruhig { list-style: none; padding: 0; margin: 0; }
-  ul.ruhig li { padding: 4px 0; border-bottom: 1px solid var(--linie); display: flex; justify-content: space-between; }
-  ul.ruhig li::before { content: "–"; margin-right: 8px; color: var(--tinte-2); }
-  ul.ruhig li span:first-of-type { flex: 1; }
-  details { margin-top: 20px; font-family: var(--sans); font-size: 14px; }
-  summary { cursor: pointer; color: var(--tinte-2); }
-  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-feature-settings: "lnum" 1, "tnum" 1; }
-  th { text-align: left; font-weight: 700; font-size: 11px; text-transform: uppercase; color: var(--tinte-2); }
-  th, td { padding: 3px 6px; border-bottom: 1px solid var(--linie); }
+  ul.ruhig li { padding: 6px 0; border-bottom: 1px solid var(--aero-linie); display: flex; justify-content: space-between; }
+  ul.ruhig li:last-child { border-bottom: 0; }
+  details { font-size: 14px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--akzent); }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  th { text-align: left; font-weight: 700; font-size: 11px; text-transform: uppercase; color: var(--aero-text-2); }
+  th, td { padding: 3px 6px; border-bottom: 1px solid var(--aero-linie); }
   td.n, th.n { text-align: right; }
-  footer { margin-top: 26px; font-family: var(--sans); font-size: 12px; color: var(--tinte-2); }
+  footer { margin: 6px 4px 0; font-size: 12px; color: var(--aero-text-2); }
   footer a { color: inherit; }
-  .hinweis { font-style: italic; color: var(--tinte-2); font-size: 15px; }
+  .hinweis { font-style: italic; color: var(--aero-text-2); }
 </style>
 </head>
 <body>
-  <p class="rubrik">TV Jahn Rheine · Fitness-Studio</p>
-  <h1>Sportforum</h1>
-
-  <div class="hero">
-    <div class="zahl" id="zahl">–</div>
-    <div class="hero-text">
-      <div class="l1">Personen trainieren gerade</div>
-      <div class="meta" id="stand">lade Daten …</div>
-    </div>
+  <div class="kopfzeile">
+    <h1>Sportforum</h1>
+    <p class="rubrik">TV Jahn Rheine · Auslastung</p>
   </div>
-  <p class="erwartung" id="erwartung"></p>
 
-  <div class="chips" id="chips" role="group" aria-label="Wochentag"></div>
+  <section class="fenster">
+    <div class="titel">Gerade im Studio</div>
+    <div class="inhalt">
+      <div class="hero">
+        <div class="zahl" id="zahl">–</div>
+        <div class="hero-text">
+          <div class="l1">Personen trainieren gerade</div>
+          <div class="meta" id="stand">lade Daten …</div>
+        </div>
+      </div>
+      <p class="erwartung" id="erwartung"></p>
+    </div>
+  </section>
 
-  <svg class="uhr" id="uhr" viewBox="0 0 400 400" role="img" aria-label="Auslastung im Tagesverlauf als 24-Stunden-Uhr"></svg>
-  <div class="info" id="info" aria-live="polite">Tippe auf die Uhr für einen Zeitpunkt.</div>
-  <div class="legende" id="legende"></div>
+  <section class="fenster">
+    <div class="titel">Tagesverlauf als 24-Stunden-Uhr</div>
+    <div class="inhalt">
+      <div class="chips" id="chips" role="group" aria-label="Wochentag"></div>
+      <svg class="uhr" id="uhr" viewBox="0 0 400 400" role="img" aria-label="Auslastung im Tagesverlauf als 24-Stunden-Uhr"></svg>
+      <div class="info" id="info" aria-live="polite">Tippe auf die Uhr für einen Zeitpunkt.</div>
+      <div class="legende" id="legende"></div>
+    </div>
+  </section>
 
-  <h2 id="ruhig-titel">Ruhigste Zeiten</h2>
-  <ul class="ruhig" id="ruhig"></ul>
+  <section class="fenster">
+    <div class="titel" id="ruhig-titel">Ruhigste Zeiten</div>
+    <div class="inhalt">
+      <ul class="ruhig" id="ruhig"></ul>
+    </div>
+  </section>
 
-  <details>
-    <summary>Werte als Tabelle</summary>
-    <table id="tabelle"></table>
-  </details>
+  <section class="fenster">
+    <div class="inhalt">
+      <details>
+        <summary>Werte als Tabelle</summary>
+        <table id="tabelle"></table>
+      </details>
+    </div>
+  </section>
 
   <footer>
     Quelle: <a href="https://www.tvjahnrheine.de/de/fitness/studios/">tvjahnrheine.de</a>, automatisch alle 15 Minuten erfasst
@@ -208,6 +243,7 @@
     const skalaMax = Math.max(schritt * 2, Math.ceil(max * 1.08 / schritt) * schritt);
     const rad = v => R0 + (R1 - R0) * v / skalaMax;
 
+    el("circle", { cx: C, cy: C, r: R1, fill: "var(--plot)" });
     // Gitter: Ringe
     for (let v = schritt; v <= skalaMax; v += schritt) {
       el("circle", { cx: C, cy: C, r: rad(v), fill: "none", stroke: "var(--linie)", "stroke-width": 1 });
@@ -251,7 +287,7 @@
     }
 
     // Mitte: aktueller Wert
-    el("text", { x: C, y: C - 4, "font-size": 26, "font-weight": 700, fill: "var(--tinte)", "text-anchor": "middle", "dominant-baseline": "central", style: "font-family:var(--serif)" })
+    el("text", { x: C, y: C - 4, "font-size": 28, "font-weight": 600, fill: "var(--akzent)", "text-anchor": "middle", "dominant-baseline": "central", style: "font-family:var(--schrift)" })
       .textContent = letzter ? letzter.wert : "–";
     el("text", { x: C, y: C + 17, "font-size": 9.5, fill: "var(--tinte-2)", "text-anchor": "middle" }).textContent = "jetzt";
 
