@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sportforum – Auslastung</title>
+<meta name="theme-color" content="#F4F4F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --grund: #F4F4F2; --grund-2: #EDEDEB; --linie: #E6E6E4;
+    --tinte: #191918; --tinte-2: #6F6E6D;
+    --akzent: #014933; --reihe1: #006F4F; --reihe2: #4FBCF2; --kontext: #BEBEBC;
+    --rubrik: #9C3A4D;
+    --serif: "Crimson Pro", Georgia, serif;
+    --sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --grund: #141619; --grund-2: #1E2126; --linie: #2A2E33;
+      --tinte: #F4F4F2; --tinte-2: #BEBEBC;
+      --akzent: #37906E; --reihe1: #00855F; --reihe2: #0CA0D8; --kontext: #4A4E54;
+      --rubrik: #C86172;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--grund); color: var(--tinte); }
+  body { font-family: var(--serif); font-size: 17px; line-height: 1.4;
+         padding: max(16px, env(safe-area-inset-top)) 18px 32px; max-width: 560px; margin: 0 auto; }
+  .sans { font-family: var(--sans); font-feature-settings: "lnum" 1, "tnum" 1; }
+  .rubrik { font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: .08em;
+            text-transform: uppercase; color: var(--rubrik); margin: 0 0 4px; }
+  h1 { font-weight: 700; font-size: 28px; line-height: 1.1; margin: 0 0 14px; }
+  .hero { display: flex; align-items: flex-end; gap: 16px; border-top: 2px solid var(--akzent); padding-top: 10px; }
+  .zahl { font-weight: 600; font-size: 72px; line-height: .9; color: var(--akzent);
+          font-feature-settings: "lnum" 1, "tnum" 1; }
+  .hero-text { padding-bottom: 6px; }
+  .hero-text .l1 { font-size: 18px; }
+  .meta { font-family: var(--sans); font-size: 13px; color: var(--tinte-2); }
+  .erwartung { margin: 12px 0 0; font-size: 17px; }
+  .erwartung b { font-weight: 600; color: var(--akzent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 6px; }
+  .chips button { font-family: var(--sans); font-size: 14px; font-weight: 500; min-width: 40px; min-height: 36px;
+                  padding: 0 10px; border-radius: 18px; border: 1px solid var(--linie);
+                  background: var(--grund-2); color: var(--tinte); cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: #F4F4F2; }
+  .uhr { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .uhr text { font-family: var(--sans); font-feature-settings: "lnum" 1, "tnum" 1; }
+  .info { font-family: var(--sans); font-size: 14px; min-height: 22px; text-align: center; color: var(--tinte); }
+  .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-family: var(--sans);
+             font-size: 13px; color: var(--tinte-2); margin: 4px 0 18px; }
+  .legende span::before { content: ""; display: inline-block; width: 18px; height: 0; vertical-align: middle;
+                          margin-right: 6px; border-top: 2px solid var(--c); }
+  h2 { font-weight: 600; font-size: 20px; color: var(--akzent); margin: 22px 0 6px; }
+  ul.ruhig { list-style: none; padding: 0; margin: 0; }
+  ul.ruhig li { padding: 4px 0; border-bottom: 1px solid var(--linie); display: flex; justify-content: space-between; }
+  ul.ruhig li::before { content: "–"; margin-right: 8px; color: var(--tinte-2); }
+  ul.ruhig li span:first-of-type { flex: 1; }
+  details { margin-top: 20px; font-family: var(--sans); font-size: 14px; }
+  summary { cursor: pointer; color: var(--tinte-2); }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-feature-settings: "lnum" 1, "tnum" 1; }
+  th { text-align: left; font-weight: 700; font-size: 11px; text-transform: uppercase; color: var(--tinte-2); }
+  th, td { padding: 3px 6px; border-bottom: 1px solid var(--linie); }
+  td.n, th.n { text-align: right; }
+  footer { margin-top: 26px; font-family: var(--sans); font-size: 12px; color: var(--tinte-2); }
+  footer a { color: inherit; }
+  .hinweis { font-style: italic; color: var(--tinte-2); font-size: 15px; }
+</style>
+</head>
+<body>
+  <p class="rubrik">TV Jahn Rheine · Fitness-Studio</p>
+  <h1>Sportforum</h1>
+
+  <div class="hero">
+    <div class="zahl" id="zahl">–</div>
+    <div class="hero-text">
+      <div class="l1">Personen trainieren gerade</div>
+      <div class="meta" id="stand">lade Daten …</div>
+    </div>
+  </div>
+  <p class="erwartung" id="erwartung"></p>
+
+  <div class="chips" id="chips" role="group" aria-label="Wochentag"></div>
+
+  <svg class="uhr" id="uhr" viewBox="0 0 400 400" role="img" aria-label="Auslastung im Tagesverlauf als 24-Stunden-Uhr"></svg>
+  <div class="info" id="info" aria-live="polite">Tippe auf die Uhr für einen Zeitpunkt.</div>
+  <div class="legende" id="legende"></div>
+
+  <h2 id="ruhig-titel">Ruhigste Zeiten</h2>
+  <ul class="ruhig" id="ruhig"></ul>
+
+  <details>
+    <summary>Werte als Tabelle</summary>
+    <table id="tabelle"></table>
+  </details>
+
+  <footer>
+    Quelle: <a href="https://www.tvjahnrheine.de/de/fitness/studios/">tvjahnrheine.de</a>, automatisch alle 15 Minuten erfasst
+    (<a href="data/auslastung.csv">Rohdaten</a>). Die Zahl ist der letzte erfasste Wert, nicht live.
+  </footer>
+
+<script>
+(() => {
+  const STUDIO = "5";               // 5 = Sportforum, 4 = Sportpark
+  const SLOT_MIN = 30, SLOTS = 1440 / SLOT_MIN;
+  const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  const TAGE_LANG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  const REIHENFOLGE = [1, 2, 3, 4, 5, 6, 0];
+  const C = 200, R0 = 44, R1 = 168;
+  const svg = document.getElementById("uhr");
+  const NS = "http://www.w3.org/2000/svg";
+
+  let tage = [];        // [{key, wd, slots: Map(slot -> wert)}]
+  let letzter = null;   // {wert, stamp: Date-ähnlich}
+  let auswahl = new Date().getDay();
+  let aktivSlot = null;
+
+  const pad = n => String(n).padStart(2, "0");
+  const slotZeit = s => pad(Math.floor(s * SLOT_MIN / 60)) + ":" + pad(s * SLOT_MIN % 60);
+  const heuteKey = (() => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); })();
+  const jetztSlot = () => { const d = new Date(); return Math.round((d.getHours() * 60 + d.getMinutes()) / SLOT_MIN) % SLOTS; };
+  const jetztMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+
+  function parse(text) {
+    const zeilen = text.replace(/^﻿/, "").trim().split(/\r?\n/).slice(1);
+    const proTag = new Map();
+    const gesehen = new Set();
+    for (const z of zeilen) {
+      const f = z.split(",");
+      if (f.length < 5) continue;
+      const stand = f[1], id = f[2].replace(/\D/g, ""), wert = parseInt(f[f.length - 1], 10);
+      if (id !== STUDIO || !Number.isFinite(wert)) continue;
+      if (gesehen.has(stand)) continue;          // gleicher Quellstand doppelt abgerufen
+      gesehen.add(stand);
+      const m = stand.match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+      if (!m) continue;
+      const key = `${m[1]}-${m[2]}-${m[3]}`;
+      const min = +m[4] * 60 + +m[5];
+      const slot = Math.round(min / SLOT_MIN) % SLOTS;
+      const wd = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay();
+      if (!proTag.has(key)) proTag.set(key, { key, wd, roh: new Map() });
+      const t = proTag.get(key);
+      if (!t.roh.has(slot)) t.roh.set(slot, []);
+      t.roh.get(slot).push(wert);
+      if (!letzter || stand > letzter.stand) letzter = { stand, wert, key, min };
+    }
+    tage = [...proTag.values()].sort((a, b) => a.key < b.key ? -1 : 1).map(t => ({
+      key: t.key, wd: t.wd,
+      slots: new Map([...t.roh].map(([s, v]) => [s, v.reduce((a, b) => a + b, 0) / v.length]))
+    }));
+  }
+
+  function mittel(liste) {
+    const out = new Array(SLOTS).fill(null), n = new Array(SLOTS).fill(0);
+    const sum = new Array(SLOTS).fill(0);
+    for (const t of liste) for (const [s, v] of t.slots) { sum[s] += v; n[s]++; }
+    for (let s = 0; s < SLOTS; s++) if (n[s]) out[s] = sum[s] / n[s];
+    return { werte: out, n };
+  }
+
+  const gefiltert = () => auswahl === "alle" ? tage : tage.filter(t => t.wd === auswahl);
+
+  // Geometrie
+  const winkel = s => (s / SLOTS) * 2 * Math.PI - Math.PI / 2;
+  const pol = (s, r) => [C + r * Math.cos(winkel(s)), C + r * Math.sin(winkel(s))];
+  function el(name, attrs, parent = svg) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  }
+  function pfad(punkte) {   // Catmull-Rom -> Bézier, Segmente bei Lücken > 1 Slot
+    if (!punkte.length) return "";
+    const segs = [[punkte[0]]];
+    for (let i = 1; i < punkte.length; i++) {
+      if (punkte[i].s - punkte[i - 1].s > 2) segs.push([]);
+      segs[segs.length - 1].push(punkte[i]);
+    }
+    let d = "";
+    for (const seg of segs) {
+      const p = seg.map(q => q.xy);
+      if (p.length === 1) { d += `M${p[0][0] - 0.01},${p[0][1]}L${p[0][0]},${p[0][1]}`; continue; }
+      d += `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+      for (let i = 0; i < p.length - 1; i++) {
+        const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        d += `C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+      }
+    }
+    return d;
+  }
+
+  function zeichne() {
+    svg.textContent = "";
+    const liste = gefiltert();
+    const vergleich = liste.filter(t => t.key !== heuteKey);
+    const { werte: avg, n } = mittel(vergleich.length ? vergleich : liste);
+    const heute = tage.find(t => t.key === heuteKey);
+    const zeigeHeute = heute && (auswahl === "alle" || auswahl === heute.wd);
+
+    let max = 0;
+    for (const t of liste) for (const v of t.slots.values()) max = Math.max(max, v);
+    if (zeigeHeute) for (const v of heute.slots.values()) max = Math.max(max, v);
+    const schritt = max > 60 ? 20 : 10;
+    const skalaMax = Math.max(schritt * 2, Math.ceil(max * 1.08 / schritt) * schritt);
+    const rad = v => R0 + (R1 - R0) * v / skalaMax;
+
+    // Gitter: Ringe
+    for (let v = schritt; v <= skalaMax; v += schritt) {
+      el("circle", { cx: C, cy: C, r: rad(v), fill: "none", stroke: "var(--linie)", "stroke-width": 1 });
+      el("text", { x: C + 3, y: C - rad(v) + 11, "font-size": 9.5, fill: "var(--tinte-2)" }).textContent = v;
+    }
+    el("circle", { cx: C, cy: C, r: R0, fill: "none", stroke: "var(--linie)", "stroke-width": 1 });
+    // Stunden
+    for (let h = 0; h < 24; h++) {
+      const s = h * 60 / SLOT_MIN, lang = h % 3 === 0;
+      const [x1, y1] = pol(s, R1 + 2), [x2, y2] = pol(s, R1 + (lang ? 9 : 5));
+      el("line", { x1, y1, x2, y2, stroke: "var(--tinte-2)", "stroke-width": lang ? 1.2 : 0.8 });
+      if (lang) {
+        const [x, y] = pol(s, R1 + 21);
+        el("text", { x, y, "font-size": 12, fill: "var(--tinte-2)", "text-anchor": "middle", "dominant-baseline": "central" }).textContent = h;
+      }
+    }
+
+    // Einzelne Tage (Kontext)
+    for (const t of liste) {
+      if (t.key === heuteKey) continue;
+      const pts = [...t.slots].sort((a, b) => a[0] - b[0]).map(([s, v]) => ({ s, xy: pol(s, rad(v)) }));
+      el("path", { d: pfad(pts), fill: "none", stroke: "var(--kontext)", "stroke-width": 1, "stroke-linecap": "round", opacity: .8 });
+    }
+    // Durchschnitt
+    const avgPts = [];
+    for (let s = 0; s < SLOTS; s++) if (avg[s] !== null) avgPts.push({ s, xy: pol(s, rad(avg[s])) });
+    if (vergleich.length) el("path", { d: pfad(avgPts), fill: "none", stroke: "var(--reihe1)", "stroke-width": 3.2, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    // Heute
+    if (zeigeHeute) {
+      const pts = [...heute.slots].sort((a, b) => a[0] - b[0]).map(([s, v]) => ({ s, xy: pol(s, rad(v)) }));
+      el("path", { d: pfad(pts), fill: "none", stroke: "var(--reihe2)", "stroke-width": 2, "stroke-linecap": "round" });
+    }
+
+    // Zeiger: jetzt
+    const sJetzt = jetztMin() / SLOT_MIN;
+    const [hx, hy] = pol(sJetzt, R1 + 2), [ix, iy] = pol(sJetzt, R0);
+    el("line", { x1: ix, y1: iy, x2: hx, y2: hy, stroke: "var(--tinte)", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: .6 });
+    if (letzter && letzter.key === heuteKey && zeigeHeute) {
+      const [lx, ly] = pol(letzter.min / SLOT_MIN, rad(letzter.wert));
+      el("circle", { cx: lx, cy: ly, r: 5, fill: "var(--reihe2)", stroke: "var(--grund)", "stroke-width": 2 });
+    }
+
+    // Mitte: aktueller Wert
+    el("text", { x: C, y: C - 4, "font-size": 26, "font-weight": 700, fill: "var(--tinte)", "text-anchor": "middle", "dominant-baseline": "central", style: "font-family:var(--serif)" })
+      .textContent = letzter ? letzter.wert : "–";
+    el("text", { x: C, y: C + 17, "font-size": 9.5, fill: "var(--tinte-2)", "text-anchor": "middle" }).textContent = "jetzt";
+
+    // Auswahl-Markierung
+    if (aktivSlot !== null) {
+      const [ax, ay] = pol(aktivSlot, R1), [bx, by] = pol(aktivSlot, R0);
+      el("line", { x1: bx, y1: by, x2: ax, y2: ay, stroke: "var(--akzent)", "stroke-width": 1.2 });
+      if (avg[aktivSlot] !== null) {
+        const [mx, my] = pol(aktivSlot, rad(avg[aktivSlot]));
+        el("circle", { cx: mx, cy: my, r: 5, fill: "var(--reihe1)", stroke: "var(--grund)", "stroke-width": 2 });
+      }
+      const hv = zeigeHeute ? heute.slots.get(aktivSlot) : undefined;
+      if (hv !== undefined) {
+        const [tx, ty] = pol(aktivSlot, rad(hv));
+        el("circle", { cx: tx, cy: ty, r: 4.5, fill: "var(--reihe2)", stroke: "var(--grund)", "stroke-width": 2 });
+      }
+    }
+
+    // Legende
+    const tagName = auswahl === "alle" ? "alle Tage" : TAGE_LANG[auswahl];
+    const leg = [];
+    if (vergleich.length) leg.push(`<span style="--c:var(--reihe1)">Durchschnitt ${tagName} (${vergleich.length} ${vergleich.length === 1 ? "Tag" : "Tage"})</span>`);
+    if (zeigeHeute) leg.push(`<span style="--c:var(--reihe2)">heute</span>`);
+    if (vergleich.length) leg.push(`<span style="--c:var(--kontext)">einzelne Tage</span>`);
+    document.getElementById("legende").innerHTML = leg.join("");
+
+    zeichneText(avg, n, vergleich, heute, zeigeHeute);
+    zeichneInfo(avg, heute, zeigeHeute);
+  }
+
+  function zeichneText(avg, n, vergleich, heute, zeigeHeute) {
+    // Erwartung jetzt (immer für heutigen Wochentag)
+    const wdHeute = new Date().getDay();
+    const basis = tage.filter(t => t.wd === wdHeute && t.key !== heuteKey);
+    const { werte: avgHeute } = mittel(basis);
+    const s = jetztSlot();
+    const e = document.getElementById("erwartung");
+    if (basis.length && avgHeute[s] !== null) {
+      const diff = letzter && letzter.key === heuteKey ? letzter.wert - avgHeute[s] : null;
+      let wertung = "";
+      if (diff !== null) wertung = Math.abs(diff) < 3 ? " – also normal." : diff > 0 ? ` – heute ${Math.round(diff)} mehr als üblich.` : ` – heute ${Math.round(-diff)} weniger als üblich.`;
+      e.innerHTML = `Üblich an einem ${TAGE_LANG[wdHeute]} um ${slotZeit(s)}: <b>${Math.round(avgHeute[s])}</b>${wertung}`;
+    } else {
+      e.innerHTML = `<span class="hinweis">Für ${TAGE_LANG[wdHeute]} gibt es noch keinen Vergleichswert. Die Erwartung erscheint nach der ersten vollen Woche.</span>`;
+    }
+
+    // Ruhigste Zeiten
+    const tagName = auswahl === "alle" ? "über alle Tage" : `am ${TAGE_LANG[auswahl]}`;
+    document.getElementById("ruhig-titel").textContent = `Ruhigste Zeiten ${tagName}`;
+    const ul = document.getElementById("ruhig");
+    const kandidaten = [];
+    for (let i = 0; i < SLOTS; i++) if (avg[i] !== null && avg[i] > 0) kandidaten.push(i);
+    if (!vergleich.length || kandidaten.length < 3) {
+      ul.innerHTML = `<li class="hinweis"><span>Noch zu wenig Daten. Nach ein paar Tagen steht hier, wann wenig los ist.</span></li>`;
+    } else {
+      const top = kandidaten.sort((a, b) => avg[a] - avg[b]).slice(0, 4).sort((a, b) => a - b);
+      ul.innerHTML = top.map(i => `<li><span>${slotZeit(i)} Uhr</span><span class="sans">Ø ${Math.round(avg[i])}</span></li>`).join("");
+    }
+
+    // Tabelle
+    const rows = [];
+    for (let i = 0; i < SLOTS; i++) {
+      const h = zeigeHeute ? heute.slots.get(i) : undefined;
+      if (avg[i] === null && h === undefined) continue;
+      rows.push(`<tr><td>${slotZeit(i)}</td><td class="n">${avg[i] === null || !vergleich.length ? "–" : Math.round(avg[i])}</td><td class="n">${n[i] || "–"}</td><td class="n">${h === undefined ? "–" : Math.round(h)}</td></tr>`);
+    }
+    document.getElementById("tabelle").innerHTML = `<tr><th>Zeit</th><th class="n">Ø</th><th class="n">Tage</th><th class="n">Heute</th></tr>` + rows.join("");
+  }
+
+  function zeichneInfo(avg, heute, zeigeHeute) {
+    const info = document.getElementById("info");
+    if (aktivSlot === null) { info.textContent = "Tippe auf die Uhr für einen Zeitpunkt."; return; }
+    const teile = [`${slotZeit(aktivSlot)} Uhr`];
+    teile.push(avg[aktivSlot] !== null && tage.some(t => t.key !== heuteKey) ? `Ø ${Math.round(avg[aktivSlot])}` : "kein Ø");
+    const h = zeigeHeute ? heute.slots.get(aktivSlot) : undefined;
+    if (h !== undefined) teile.push(`heute ${Math.round(h)}`);
+    info.textContent = teile.join(" · ");
+  }
+
+  function slotAusEvent(ev) {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const dx = p.x - C, dy = p.y - C;
+    if (Math.hypot(dx, dy) < R0 * 0.6) return null;
+    let a = Math.atan2(dy, dx) + Math.PI / 2; if (a < 0) a += 2 * Math.PI;
+    return Math.round(a / (2 * Math.PI) * SLOTS) % SLOTS;
+  }
+  svg.addEventListener("pointermove", ev => { const s = slotAusEvent(ev); if (s !== aktivSlot) { aktivSlot = s; zeichne(); } });
+  svg.addEventListener("pointerdown", ev => { aktivSlot = slotAusEvent(ev); zeichne(); });
+  svg.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") { aktivSlot = null; zeichne(); } });
+
+  function chips() {
+    const box = document.getElementById("chips");
+    const opts = [...REIHENFOLGE.map(d => [d, TAGE[d]]), ["alle", "Alle"]];
+    box.innerHTML = "";
+    for (const [v, label] of opts) {
+      const b = document.createElement("button");
+      b.textContent = label; b.setAttribute("aria-pressed", String(v === auswahl));
+      b.onclick = () => { auswahl = v; chips(); zeichne(); };
+      box.appendChild(b);
+    }
+  }
+
+  function kopf() {
+    const z = document.getElementById("zahl"), st = document.getElementById("stand");
+    if (!letzter) { z.textContent = "–"; st.textContent = "noch keine Daten"; return; }
+    z.textContent = letzter.wert;
+    const [d, t] = letzter.stand.split(" ");
+    const [y, mo, da] = d.split("-");
+    const tag = d === heuteKey ? "heute" : `${+da}.${+mo}.`;
+    const alter = d === heuteKey ? jetztMin() - letzter.min : null;
+    st.textContent = `Stand ${tag} ${t.slice(0, 5)} Uhr` + (alter !== null && alter >= 0 ? ` · vor ${alter} min` : "");
+  }
+
+  // #demo: simulierte Daten, nur um das Aussehen mit mehreren Wochen zu zeigen
+  const DEMO = location.hash === "#demo";
+  function demoCsv() {
+    let out = "abgerufen,stand_quelle,studio_id,studio,personen\n";
+    const now = new Date();
+    for (let d = 21; d >= 0; d--) {
+      const t = new Date(now); t.setDate(t.getDate() - d);
+      const wd = t.getDay(), we = wd === 0 || wd === 6;
+      for (let m = 6 * 60; m <= 23 * 60; m += 15) {
+        if (d === 0 && m > jetztMin()) break;
+        const h = m / 60;
+        const base = we ? 14 * Math.exp(-((h - 11) ** 2) / 8) + 4
+                        : 9 * Math.exp(-((h - 8) ** 2) / 2) + 26 * Math.exp(-((h - 18.3) ** 2) / 3.5) + 5;
+        const v = Math.max(0, Math.round(base * (0.8 + 0.4 * Math.random()) + (Math.random() - 0.5) * 4));
+        const k = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(Math.floor(m / 60))}:${pad(m % 60)}:00`;
+        out += `${k},${k},5,Fitness-Studio im Sportforum,${v}\n`;
+      }
+    }
+    return out;
+  }
+
+  async function laden() {
+    if (DEMO) {
+      letzter = null; parse(demoCsv()); kopf(); zeichne();
+      document.querySelector(".rubrik").textContent = "DEMO · simulierte Daten";
+      return;
+    }
+    try {
+      const r = await fetch("data/auslastung.csv?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      letzter = null;
+      parse(await r.text());
+      kopf(); zeichne();
+    } catch (e) {
+      document.getElementById("stand").textContent = "Daten konnten nicht geladen werden.";
+    }
+  }
+  chips(); zeichne(); laden();
+  setInterval(laden, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) laden(); });
+})();
+</script>
+</body>
+</html>

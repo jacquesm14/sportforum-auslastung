@@ -1,7 +1,7 @@
 name: Auslastung erfassen
 on:
   schedule:
-    - cron: "7,37 * * * *"   # alle 30 min (UTC); GitHub startet oft einige Minuten später
+    - cron: "7,22,37,52 * * * *"   # alle 15 min (UTC); GitHub startet oft einige Minuten später
   workflow_dispatch:
 permissions:
   contents: write
