@@ -37,15 +37,21 @@
               background: repeating-conic-gradient(from 100deg, rgba(255,255,255,.55) 0deg 4deg, rgba(255,255,255,0) 4deg 13deg);
               -webkit-mask: radial-gradient(circle, #000 8%, transparent 62%); mask: radial-gradient(circle, #000 8%, transparent 62%); }
   .schwung { fill: none; stroke-linecap: round; }
-  .fisch { animation: schwimmen linear infinite; }
-  .f1 { animation-duration: 46s; --y: 705px; }
-  .f2 { animation-duration: 63s; animation-delay: -25s; --y: 760px; }
-  .f3 { animation-duration: 54s; animation-delay: -40s; --y: 735px; }
-  @keyframes schwimmen { from { transform: translate(460px, var(--y)) scaleX(1); } 49.9% { transform: translate(-60px, calc(var(--y) + 6px)) scaleX(1); }
-                         50% { transform: translate(-60px, calc(var(--y) + 6px)) scaleX(-1); } to { transform: translate(460px, var(--y)) scaleX(-1); } }
-  @media (prefers-reduced-motion: reduce) { .f1 { animation: none; transform: translate(90px, 705px); } .f2, .f3 { display: none; } }
-  .huegel-hinten { fill: url(#gHuegel2); }
-  .huegel-vorn { fill: url(#gHuegel1); }
+  .himmel { position: absolute; inset: 0 0 auto 0; height: 62vh; background: url(assets/himmel.jpg) center top / cover no-repeat;
+            -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.85) 45%, transparent 100%); mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.85) 45%, transparent 100%);
+            filter: brightness(1.12) saturate(.9); opacity: .9; }
+  .himmel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(220,243,255,.35), rgba(220,243,255,0) 60%); }
+  .wasser { position: absolute; left: 0; right: 0; bottom: 0; height: 30vh; background: url(assets/wasser.jpg) center 30% / cover no-repeat;
+            -webkit-mask: linear-gradient(180deg, transparent 0, #000 22px); mask: linear-gradient(180deg, transparent 0, #000 22px); }
+  .wasser::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 3px; background: rgba(255,255,255,.85); filter: blur(1px); }
+  .insel { position: absolute; right: -6vw; bottom: 0; width: min(78vw, 620px); height: auto; }
+  .fisch { position: absolute; left: 0; height: auto; animation: schwimmen linear infinite; will-change: transform; filter: drop-shadow(0 4px 6px rgba(0,40,90,.25)); }
+  .fisch.tang { width: 92px; bottom: 15vh; animation-duration: 48s; }
+  .fisch.clown { width: 54px; bottom: 6vh; animation-duration: 37s; animation-delay: -20s; }
+  .fisch.clown2 { width: 40px; bottom: 21vh; animation-duration: 59s; animation-delay: -41s; }
+  @keyframes schwimmen { 0% { transform: translateX(110vw) scaleX(1); } 49.9% { transform: translateX(-30vw) scaleX(1); }
+                         50% { transform: translateX(-30vw) scaleX(-1); } 100% { transform: translateX(110vw) scaleX(-1); } }
+  @media (prefers-reduced-motion: reduce) { .fisch { animation: none; transform: translateX(8vw); } .fisch.clown2 { display: none; } }
   .blase { position: absolute; border-radius: 50%; bottom: -80px;
            background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 9%, rgba(255,255,255,.25) 10% 38%, rgba(140,210,255,.18) 62%, rgba(255,255,255,.55) 72%, rgba(255,255,255,0) 74%);
            animation: steigen linear infinite; }
@@ -110,30 +116,23 @@
 </head>
 <body>
   <div class="szene" aria-hidden="true">
+    <div class="himmel"></div>
     <div class="strahlen"></div>
     <div class="sonne"></div>
     <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
       <defs>
         <linearGradient id="gSchwung1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#7FE0FF" stop-opacity="0"/></linearGradient>
         <linearGradient id="gSchwung2" x1="0" x2="1"><stop offset="0" stop-color="#B8F27A" stop-opacity="0"/><stop offset=".55" stop-color="#C9F7A0" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <linearGradient id="gWasser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD6F7" stop-opacity=".75"/><stop offset=".5" stop-color="#2FA3DE" stop-opacity=".7"/><stop offset="1" stop-color="#1A78C2" stop-opacity=".8"/></linearGradient>
-        <linearGradient id="gFisch1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24D"/><stop offset="1" stop-color="#F07A12"/></linearGradient>
-        <linearGradient id="gFisch2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FE8FF"/><stop offset="1" stop-color="#2A8FD6"/></linearGradient>
-        <linearGradient id="gHuegel1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE05A"/><stop offset=".25" stop-color="#5DBB2E"/><stop offset="1" stop-color="#2E7D17"/></linearGradient>
-        <linearGradient id="gHuegel2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5EE8E"/><stop offset="1" stop-color="#6DB843"/></linearGradient>
       </defs>
       <path class="schwung" d="M-60 520 C 80 420, 220 600, 470 430" stroke="url(#gSchwung1)" stroke-width="26" opacity=".55"/>
       <path class="schwung" d="M-60 560 C 120 470, 240 640, 470 480" stroke="url(#gSchwung1)" stroke-width="6" opacity=".8"/>
       <path class="schwung" d="M-40 610 C 110 540, 260 690, 460 560" stroke="url(#gSchwung2)" stroke-width="14" opacity=".6"/>
-      <path d="M-20 650 C 90 640, 200 660, 300 648 S 400 640, 420 646 L420 820 L-20 820 Z" fill="url(#gWasser)"/>
-      <path d="M-20 652 C 90 642, 200 662, 300 650 S 400 642, 420 648" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
-      <g class="fisch f1"><path d="M0 0 C 10 -9, 26 -9, 34 0 C 26 9, 10 9, 0 0 Z M34 0 L44 -7 L42 0 L44 7 Z" fill="url(#gFisch1)"/><ellipse cx="14" cy="-3" rx="9" ry="2.6" fill="#fff" opacity=".7"/><circle cx="7" cy="-1" r="1.6" fill="#0B3F8A"/></g>
-      <g class="fisch f2"><path d="M0 0 C 8 -7, 20 -7, 26 0 C 20 7, 8 7, 0 0 Z M26 0 L34 -5 L32 0 L34 5 Z" fill="url(#gFisch2)"/><ellipse cx="11" cy="-2.4" rx="7" ry="2" fill="#fff" opacity=".7"/><circle cx="5" cy="-1" r="1.3" fill="#0B3F8A"/></g>
-      <g class="fisch f3"><path d="M0 0 C 7 -6, 17 -6, 22 0 C 17 6, 7 6, 0 0 Z M22 0 L29 -4 L27 0 L29 4 Z" fill="url(#gFisch1)"/><ellipse cx="9" cy="-2" rx="6" ry="1.7" fill="#fff" opacity=".7"/><circle cx="4" cy="-.8" r="1.1" fill="#0B3F8A"/></g>
-      <path class="huegel-hinten" d="M170 820 C 230 730, 320 690, 420 700 L420 820 Z"/>
-      <path class="huegel-vorn" d="M250 820 C 300 760, 360 742, 420 746 L420 820 Z"/>
-      <path d="M282 784 C 315 758, 360 746, 412 748" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
     </svg>
+    <div class="wasser"></div>
+    <img class="fisch tang" src="assets/doktorfisch.png" alt="">
+    <img class="fisch clown" src="assets/clownfisch.png" alt="">
+    <img class="fisch clown2" src="assets/clownfisch.png" alt="">
+    <img class="insel" src="assets/wiese.webp" alt="">
     <div class="blase" style="left:8%;width:34px;height:34px;animation-duration:38s;animation-delay:-6s"></div>
     <div class="blase" style="left:22%;width:16px;height:16px;animation-duration:29s;animation-delay:-20s"></div>
     <div class="blase" style="left:47%;width:24px;height:24px;animation-duration:44s;animation-delay:-12s"></div>
@@ -188,7 +187,10 @@
 
   <footer>
     Quelle: <a href="https://www.tvjahnrheine.de/de/fitness/studios/">tvjahnrheine.de</a>, automatisch alle 15 Minuten erfasst
-    (<a href="data/auslastung.csv">Rohdaten</a>). Die Zahl ist der letzte erfasste Wert, nicht live.
+    (<a href="data/auslastung.csv">Rohdaten</a>). Die Zahl ist der letzte erfasste Wert, nicht live.<br>
+    Bilder (bearbeitet, Wikimedia Commons): Wolken von Lance Vanlewen (CC BY-SA 4.0), Reisfeld von Basile Morin (CC BY-SA 4.0),
+    Unterwasser von Olivier Dugornay/Ifremer (CC BY 4.0), Doktorfisch von DRVIP93 (CC BY-SA 4.0), Clownfisch von Dorkakiin (CC BY-SA 4.0).
+    <a href="assets/QUELLEN.md">Details</a>
   </footer>
 
 <script>
