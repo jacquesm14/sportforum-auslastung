@@ -37,11 +37,32 @@
   * { box-sizing: border-box; }
   html { background: #9CD3F5; }
   body { margin: 0 auto; max-width: 560px; color: var(--aero-text); font-family: var(--schrift); font-size: 16px; line-height: 1.45;
-         background: var(--bg); background-attachment: fixed; min-height: 100vh;
-         padding: max(14px, env(safe-area-inset-top)) 14px 28px; font-variant-numeric: tabular-nums; }
-  @media (min-width: 561px) { html { background: var(--bg); background-attachment: fixed; } body { background: none; } }
+         min-height: 100vh; position: relative;
+         padding: max(14px, env(safe-area-inset-top)) 14px 120px; font-variant-numeric: tabular-nums; }
+  /* Szene: Himmel, Sonne, Lichtschwünge, Wiese, Blasen */
+  .szene { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+  .szene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sonne { position: absolute; left: -18vmax; top: -18vmax; width: 60vmax; height: 60vmax; border-radius: 50%;
+           background: radial-gradient(circle, rgba(255,255,240,.95) 0%, rgba(255,255,255,.55) 18%, rgba(255,255,255,0) 60%); }
+  .strahlen { position: absolute; left: -30vmax; top: -30vmax; width: 84vmax; height: 84vmax; border-radius: 50%; opacity: .35;
+              background: repeating-conic-gradient(from 100deg, rgba(255,255,255,.55) 0deg 4deg, rgba(255,255,255,0) 4deg 13deg);
+              -webkit-mask: radial-gradient(circle, #000 8%, transparent 62%); mask: radial-gradient(circle, #000 8%, transparent 62%); }
+  .schwung { fill: none; stroke-linecap: round; }
+  .huegel-hinten { fill: url(#gHuegel2); }
+  .huegel-vorn { fill: url(#gHuegel1); }
+  .blase { position: absolute; border-radius: 50%; bottom: -80px;
+           background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 9%, rgba(255,255,255,.25) 10% 38%, rgba(140,210,255,.18) 62%, rgba(255,255,255,.55) 72%, rgba(255,255,255,0) 74%);
+           animation: steigen linear infinite; }
+  @keyframes steigen { from { transform: translate(0, 0); } 50% { transform: translate(18px, -55vh); } to { transform: translate(-6px, -115vh); } }
+  @media (prefers-reduced-motion: reduce) { .blase { display: none; } }
+  @media (prefers-color-scheme: dark) {
+    .sonne { background: radial-gradient(circle, rgba(140,200,255,.35) 0%, rgba(90,169,255,.12) 25%, rgba(0,0,0,0) 60%); }
+    .strahlen { opacity: .08; }
+    .szene svg { opacity: .55; }
+    .blase { opacity: .45; }
+  }
   .kopfzeile { display: flex; align-items: baseline; justify-content: space-between; margin: 2px 4px 12px; }
-  h1 { font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0; color: var(--akzent); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+  h1 { font-weight: 300; font-size: 32px; letter-spacing: -.3px; line-height: 1.1; margin: 0; color: var(--akzent); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
   .rubrik { font-size: 12px; color: var(--aero-text-2); margin: 0; }
   .fenster { background: var(--aero-glas); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
              border: 1px solid var(--aero-glas-rand); border-radius: 14px; box-shadow: var(--schatten), inset 0 1px 0 rgba(255,255,255,.6);
@@ -49,11 +70,22 @@
   @supports not (backdrop-filter: blur(1px)) { .fenster { background: rgba(255,255,255,.88); } }
   .fenster > .titel { padding: 7px 14px; font-weight: 600; font-size: 14px; color: var(--akzent);
                       background: var(--titelleiste); border-bottom: 1px solid var(--aero-linie); }
+  .fenster > .titel::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 8px; vertical-align: -1px; border-radius: 50%;
+                              background: radial-gradient(circle at 35% 30%, #fff 0 18%, #7FD3FF 40%, #1E6FD0 85%);
+                              box-shadow: 0 0 0 1px rgba(10,60,140,.35), 0 1px 2px rgba(10,60,140,.3); }
+  .fenster > .titel { position: relative; }
+  .fenster > .titel::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255,255,255,.95); }
   .fenster > .inhalt { padding: 14px; }
   .hero { display: flex; align-items: center; gap: 16px; }
-  .zahl { font-weight: 600; font-size: 68px; line-height: .95; color: var(--akzent); min-width: 1.2em; text-align: center;
-          padding: 4px 14px; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.25) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,.15) 100%);
-          border: 1px solid var(--aero-glas-rand); }
+  .zahl { position: relative; flex: 0 0 auto; width: 112px; height: 112px; border-radius: 50%;
+          display: grid; place-items: center; font-weight: 600; font-size: 50px; color: #fff; letter-spacing: -1px;
+          text-shadow: 0 1px 2px rgba(0,40,100,.55);
+          background: radial-gradient(circle at 50% 115%, #9DF0FF 0%, #3FB6F0 30%, #1E6FD0 62%, #0B3F8A 100%);
+          box-shadow: 0 6px 16px rgba(10,60,140,.35), inset 0 -6px 14px rgba(160,240,255,.55), inset 0 2px 3px rgba(255,255,255,.5);
+          border: 1px solid rgba(10,60,140,.45); }
+  .zahl::before { content: ""; position: absolute; left: 14%; right: 14%; top: 5%; height: 44%; border-radius: 50% / 60% 60% 40% 40%;
+                  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.08)); pointer-events: none; }
+  .zahl span { position: relative; }
   .hero-text .l1 { font-size: 17px; font-weight: 600; }
   .meta { font-size: 13px; color: var(--aero-text-2); }
   .erwartung { margin: 12px 0 0; font-size: 15px; }
@@ -87,6 +119,30 @@
 </style>
 </head>
 <body>
+  <div class="szene" aria-hidden="true">
+    <div class="strahlen"></div>
+    <div class="sonne"></div>
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="gSchwung1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#7FE0FF" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gSchwung2" x1="0" x2="1"><stop offset="0" stop-color="#B8F27A" stop-opacity="0"/><stop offset=".55" stop-color="#C9F7A0" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gHuegel1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE05A"/><stop offset=".25" stop-color="#5DBB2E"/><stop offset="1" stop-color="#2E7D17"/></linearGradient>
+        <linearGradient id="gHuegel2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5EE8E"/><stop offset="1" stop-color="#6DB843"/></linearGradient>
+      </defs>
+      <path class="schwung" d="M-60 520 C 80 420, 220 600, 470 430" stroke="url(#gSchwung1)" stroke-width="26" opacity=".55"/>
+      <path class="schwung" d="M-60 560 C 120 470, 240 640, 470 480" stroke="url(#gSchwung1)" stroke-width="6" opacity=".8"/>
+      <path class="schwung" d="M-40 610 C 110 540, 260 690, 460 560" stroke="url(#gSchwung2)" stroke-width="14" opacity=".6"/>
+      <path class="huegel-hinten" d="M-20 740 C 80 690, 180 700, 260 720 S 380 700, 420 690 L420 820 L-20 820 Z"/>
+      <path class="huegel-vorn" d="M-20 770 C 90 735, 200 745, 300 765 S 400 760, 420 750 L420 820 L-20 820 Z"/>
+      <path d="M10 772 C 100 742, 200 750, 300 768" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+    </svg>
+    <div class="blase" style="left:8%;width:34px;height:34px;animation-duration:38s;animation-delay:-6s"></div>
+    <div class="blase" style="left:22%;width:16px;height:16px;animation-duration:29s;animation-delay:-20s"></div>
+    <div class="blase" style="left:47%;width:24px;height:24px;animation-duration:44s;animation-delay:-12s"></div>
+    <div class="blase" style="left:68%;width:44px;height:44px;animation-duration:52s;animation-delay:-30s"></div>
+    <div class="blase" style="left:84%;width:20px;height:20px;animation-duration:33s;animation-delay:-3s"></div>
+    <div class="blase" style="left:92%;width:12px;height:12px;animation-duration:26s;animation-delay:-17s"></div>
+  </div>
   <div class="kopfzeile">
     <h1>Sportforum</h1>
     <p class="rubrik">TV Jahn Rheine · Auslastung</p>
@@ -96,7 +152,7 @@
     <div class="titel">Gerade im Studio</div>
     <div class="inhalt">
       <div class="hero">
-        <div class="zahl" id="zahl">–</div>
+        <div class="zahl"><span id="zahl">–</span></div>
         <div class="hero-text">
           <div class="l1">Personen trainieren gerade</div>
           <div class="meta" id="stand">lade Daten …</div>
@@ -243,7 +299,13 @@
     const skalaMax = Math.max(schritt * 2, Math.ceil(max * 1.08 / schritt) * schritt);
     const rad = v => R0 + (R1 - R0) * v / skalaMax;
 
-    el("circle", { cx: C, cy: C, r: R1, fill: "var(--plot)" });
+    const defs = el("defs", {});
+    defs.innerHTML = `<radialGradient id="gZiffer" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".92"/><stop offset=".8" stop-color="#E4F3FF" stop-opacity=".8"/><stop offset="1" stop-color="#BFE2FA" stop-opacity=".85"/></radialGradient>
+      <linearGradient id="gRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#9CCDEF"/><stop offset="1" stop-color="#3A86C8"/></linearGradient>
+      <linearGradient id="gGlanz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+    const dunkel = matchMedia("(prefers-color-scheme: dark)").matches;
+    el("circle", { cx: C, cy: C, r: R1 + 4, fill: "none", stroke: "url(#gRing)", "stroke-width": 5, opacity: dunkel ? .5 : .9 });
+    el("circle", { cx: C, cy: C, r: R1, fill: dunkel ? "var(--plot)" : "url(#gZiffer)" });
     // Gitter: Ringe
     for (let v = schritt; v <= skalaMax; v += schritt) {
       el("circle", { cx: C, cy: C, r: rad(v), fill: "none", stroke: "var(--linie)", "stroke-width": 1 });
@@ -277,6 +339,7 @@
       el("path", { d: pfad(pts), fill: "none", stroke: "var(--reihe2)", "stroke-width": 2, "stroke-linecap": "round" });
     }
 
+    el("ellipse", { cx: C, cy: C - R1 * .52, rx: R1 * .78, ry: R1 * .42, fill: "url(#gGlanz)", opacity: dunkel ? .12 : .45, "pointer-events": "none" });
     // Zeiger: jetzt
     const sJetzt = jetztMin() / SLOT_MIN;
     const [hx, hy] = pol(sJetzt, R1 + 2), [ix, iy] = pol(sJetzt, R0);
