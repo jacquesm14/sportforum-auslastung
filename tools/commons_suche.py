@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Sucht frei lizenzierte Bilder auf Wikimedia Commons und lädt Vorschaubilder nach candidates/."""
+import json, os, urllib.parse, urllib.request
+
+API = "https://commons.wikimedia.org/w/api.php"
+UA = {"User-Agent": "sportforum-auslastung/1.0 (https://github.com/jacquesm14/sportforum-auslastung)"}
+FREI = ("cc0", "public domain", "pd", "cc by", "cc-by")
+QUERIES = json.loads(os.environ.get("QUERIES", "{}"))
+PRO = int(os.environ.get("PRO_SUCHE", "8"))
+BREITE = int(os.environ.get("BREITE", "360"))
+OUT = "candidates"
+
+def get(params):
+    url = API + "?" + urllib.parse.urlencode(params)
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        return json.load(r)
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    pfad = os.path.join(OUT, "manifest.json")
+    manifest = json.load(open(pfad)) if os.path.exists(pfad) else []
+    for key, q in QUERIES.items():
+        params = {"action": "query", "format": "json", "prop": "imageinfo",
+                  "iiprop": "url|extmetadata|mime|size", "iiurlwidth": BREITE}
+        if q.startswith("File:"):
+            params["titles"] = q
+        else:
+            params.update({"generator": "search", "gsrsearch": q, "gsrnamespace": 6, "gsrlimit": 30})
+        data = get(params)
+        pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+        n = 0
+        for p in pages:
+            ii = (p.get("imageinfo") or [{}])[0]
+            meta = ii.get("extmetadata", {})
+            lic = meta.get("LicenseShortName", {}).get("value", "")
+            if not any(lic.lower().startswith(f) for f in FREI):
+                continue
+            thumb = ii.get("thumburl")
+            if not thumb:
+                continue
+            ext = ".png" if ii.get("mime") == "image/png" else ".jpg"
+            name = f"{key}-{n:02d}{ext}"
+            try:
+                with urllib.request.urlopen(urllib.request.Request(thumb, headers=UA), timeout=30) as r:
+                    open(os.path.join(OUT, name), "wb").write(r.read())
+            except Exception as e:
+                print("Fehler", thumb, e); continue
+            manifest = [m for m in manifest if m["datei"] != name]
+            manifest.append({"datei": name, "titel": p["title"], "lizenz": lic,
+                             "urheber": meta.get("Artist", {}).get("value", "")[:300],
+                             "original": ii.get("url"), "seite": ii.get("descriptionurl"),
+                             "mime": ii.get("mime"), "breite": ii.get("width"), "hoehe": ii.get("height")})
+            n += 1
+            if n >= PRO:
+                break
+        print(key, n)
+    json.dump(manifest, open(pfad, "w"), ensure_ascii=False, indent=1)
+
+if __name__ == "__main__":
+    main()
