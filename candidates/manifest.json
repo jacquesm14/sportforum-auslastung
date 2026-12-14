@@ -614,5 +614,71 @@
   "mime": "image/png",
   "breite": 2540,
   "hoehe": 1029
+ },
+ {
+  "datei": "angel-00.jpg",
+  "titel": "File:Federal Register 2006-10-12- Vol 71 Iss 197 (IA sim federal-register-find 2006-10-12 71 197).pdf",
+  "lizenz": "Public domain",
+  "urheber": "",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/9/90/Federal_Register_2006-10-12-_Vol_71_Iss_197_%28IA_sim_federal-register-find_2006-10-12_71_197%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "seite": "https://commons.wikimedia.org/wiki/File:Federal_Register_2006-10-12-_Vol_71_Iss_197_(IA_sim_federal-register-find_2006-10-12_71_197).pdf",
+  "mime": "application/pdf",
+  "breite": 1172,
+  "hoehe": 1589
+ },
+ {
+  "datei": "angel-01.jpg",
+  "titel": "File:California fish and game (IA californiafishga75 1cali).pdf",
+  "lizenz": "Public domain",
+  "urheber": "<div class=\"fn value\">\n<dl><dd>California. Dept. of Fish and Game</dd>\n<dd>California. Fish and Game Commission</dd>\n<dd>California. Division of Fish and Game</dd></dl></div>",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/1/15/California_fish_and_game_%28IA_californiafishga75_1cali%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "seite": "https://commons.wikimedia.org/wiki/File:California_fish_and_game_(IA_californiafishga75_1cali).pdf",
+  "mime": "application/pdf",
+  "breite": 812,
+  "hoehe": 1302
+ },
+ {
+  "datei": "angel-02.jpg",
+  "titel": "File:Our public lands - Vol. 24, No. 4, Fall 1974 (IA ourpubliclandsvo12unit).pdf",
+  "lizenz": "Public domain",
+  "urheber": "<div class=\"fn value\">\nUnited States. Bureau of Land Management</div>",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Our_public_lands_-_Vol._24%2C_No._4%2C_Fall_1974_%28IA_ourpubliclandsvo12unit%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "seite": "https://commons.wikimedia.org/wiki/File:Our_public_lands_-_Vol._24,_No._4,_Fall_1974_(IA_ourpubliclandsvo12unit).pdf",
+  "mime": "application/pdf",
+  "breite": 1485,
+  "hoehe": 1960
+ },
+ {
+  "datei": "angel-03.jpg",
+  "titel": "File:Beneath tropic seas; a record of diving among the coral reefs of Haiti (IA beneathtropicsea00beeb).pdf",
+  "lizenz": "Public domain",
+  "urheber": "<div class=\"fn value\">\n<dl><dd>Beebe, William, 1877-1962</dd>\n<dd>New York Zoological Society</dd></dl></div>",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/5/54/Beneath_tropic_seas%3B_a_record_of_diving_among_the_coral_reefs_of_Haiti_%28IA_beneathtropicsea00beeb%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "seite": "https://commons.wikimedia.org/wiki/File:Beneath_tropic_seas;_a_record_of_diving_among_the_coral_reefs_of_Haiti_(IA_beneathtropicsea00beeb).pdf",
+  "mime": "application/pdf",
+  "breite": 872,
+  "hoehe": 1308
+ },
+ {
+  "datei": "angel-04.jpg",
+  "titel": "File:Title 3 CFR 2009 Compilation.djvu",
+  "lizenz": "Public domain",
+  "urheber": "U.S. Government Printing Office",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Title_3_CFR_2009_Compilation.djvu?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "seite": "https://commons.wikimedia.org/wiki/File:Title_3_CFR_2009_Compilation.djvu",
+  "mime": "image/vnd.djvu",
+  "breite": 3000,
+  "hoehe": 5100
+ },
+ {
+  "datei": "angel-05.jpg",
+  "titel": "File:XXII.—On the recent Zoology and Palæontology of Victoria (IA biostor-51764).pdf",
+  "lizenz": "Public domain",
+  "urheber": "<div class=\"fn value\">\nFrederick M'coy</div>",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/7/75/XXII.%E2%80%94On_the_recent_Zoology_and_Pal%C3%A6ontology_of_Victoria_%28IA_biostor-51764%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "seite": "https://commons.wikimedia.org/wiki/File:XXII.%E2%80%94On_the_recent_Zoology_and_Pal%C3%A6ontology_of_Victoria_(IA_biostor-51764).pdf",
+  "mime": "application/pdf",
+  "breite": 847,
+  "hoehe": 1481
  }
 ]
