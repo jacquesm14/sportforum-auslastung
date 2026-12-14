@@ -20,14 +20,19 @@ def main():
     pfad = os.path.join(OUT, "manifest.json")
     manifest = json.load(open(pfad)) if os.path.exists(pfad) else []
     for key, q in QUERIES.items():
-        params = {"action": "query", "format": "json", "prop": "imageinfo",
-                  "iiprop": "url|extmetadata|mime|size", "iiurlwidth": BREITE}
         if q.startswith("File:"):
-            params["titles"] = q
+            titel = [q]
         else:
-            params.update({"generator": "search", "gsrsearch": q, "gsrnamespace": 6, "gsrlimit": 30})
-        data = get(params)
-        pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+            res = get({"action": "query", "format": "json", "list": "search", "srsearch": q,
+                       "srnamespace": 6, "srlimit": 40})
+            titel = [r["title"] for r in res.get("query", {}).get("search", [])]
+        pages = []
+        for i in range(0, len(titel), 5):
+            data = get({"action": "query", "format": "json", "prop": "imageinfo", "titles": "|".join(titel[i:i + 5]),
+                        "iiprop": "url|extmetadata|mime|size", "iiurlwidth": BREITE})
+            byt = {pg["title"]: pg for pg in data.get("query", {}).get("pages", {}).values()}
+            pages += [byt[t] for t in titel[i:i + 5] if t in byt]
+        print(key, "Treffer", len(titel))
         n = 0
         for p in pages:
             ii = (p.get("imageinfo") or [{}])[0]
