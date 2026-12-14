@@ -26,6 +26,8 @@ def main():
             res = get({"action": "query", "format": "json", "list": "search", "srsearch": q,
                        "srnamespace": 6, "srlimit": 40})
             titel = [r["title"] for r in res.get("query", {}).get("search", [])]
+            if not titel:
+                print("Antwort:", json.dumps(res)[:600])
         pages = []
         for i in range(0, len(titel), 5):
             data = get({"action": "query", "format": "json", "prop": "imageinfo", "titles": "|".join(titel[i:i + 5]),
