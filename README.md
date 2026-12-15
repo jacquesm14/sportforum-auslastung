@@ -1,6 +1,6 @@
 # Sportforum-Auslastung
 
-Erfasst alle 15 Minuten per GitHub Actions, wie viele Personen in den Studios des TV Jahn Rheine trainieren (Sportforum und Sportpark).
+Erfasst alle 15 Minuten per GitHub Actions (angestoßen von cron-job.org), wie viele Personen in den Studios des TV Jahn Rheine trainieren (Sportforum und Sportpark).
 
 - Quelle: `https://www.tvjahnrheine.de/_media/themes/1/layout/auslastung.php` (wird auf https://www.tvjahnrheine.de/de/fitness/studios/ angezeigt)
 - Daten: `data/auslastung.csv`
