@@ -501,11 +501,11 @@
     return out;
   }
 
-  // Hauptstudio (Sportpark) bevorzugen, sobald es in den letzten 2 Tagen Besucher hatte
+  // Hauptstudio (Sportpark) bevorzugen, sobald dort in den letzten 2 Tagen mind. 5 Personen gleichzeitig waren (einzelne Mitarbeiter beim Umbau zählen nicht)
   function hauptstudioOffen(text) {
     const grenze = new Date(Date.now() - 2 * 864e5);
     const g = `${grenze.getFullYear()}-${pad(grenze.getMonth() + 1)}-${pad(grenze.getDate())}`;
-    return text.split(/\r?\n/).some(z => { const f = z.split(","); return f.length >= 5 && f[2].replace(/\D/g, "") === "4" && f[1] >= g && parseInt(f[f.length - 1], 10) > 0; });
+    return text.split(/\r?\n/).some(z => { const f = z.split(","); return f.length >= 5 && f[2].replace(/\D/g, "") === "4" && f[1] >= g && parseInt(f[f.length - 1], 10) >= 5; });
   }
   function aktivesStudio() {
     // Manuelle Wahl gilt 12 Stunden, danach wieder automatisch
