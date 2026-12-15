@@ -57,7 +57,10 @@
            animation: steigen linear infinite; }
   @keyframes steigen { from { transform: translate(0, 0); } 50% { transform: translate(18px, -55vh); } to { transform: translate(-6px, -115vh); } }
   @media (prefers-reduced-motion: reduce) { .blase { display: none; } }
-  .kopfzeile { display: flex; align-items: baseline; justify-content: space-between; margin: 2px 4px 12px; }
+  .kopfzeile { display: flex; align-items: flex-end; justify-content: space-between; margin: 2px 4px 12px; }
+  .marke { display: flex; align-items: flex-end; gap: 12px; }
+  .logo { height: 34px; width: auto; display: block; margin-bottom: 4px;
+          filter: drop-shadow(0 0 6px rgba(255,255,255,.85)) drop-shadow(0 1px 0 rgba(255,255,255,.9)); }
   h1 { font-weight: 300; font-size: 32px; letter-spacing: -.3px; line-height: 1.1; margin: 0; color: var(--akzent); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
   .rubrik { font-size: 12px; color: var(--aero-text-2); margin: 0; }
   .fenster { background: var(--aero-glas); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
@@ -143,8 +146,11 @@
     <div class="blase" style="left:92%;width:12px;height:12px;animation-duration:26s;animation-delay:-17s"></div>
   </div>
   <div class="kopfzeile">
-    <h1>Sportforum</h1>
-    <p class="rubrik">TV Jahn Rheine · Auslastung</p>
+    <div class="marke">
+      <img class="logo" src="assets/tvjahn-logo.png" alt="TV Jahn Rheine" width="96" height="34">
+      <h1>Sportforum</h1>
+    </div>
+    <p class="rubrik">Auslastung</p>
   </div>
 
   <div class="chips studios" id="studios" role="group" aria-label="Studio"></div>
@@ -194,7 +200,8 @@
     (<a href="data/auslastung.csv">Rohdaten</a>). Die Zahl ist der letzte erfasste Wert, nicht live.<br>
     Bilder (bearbeitet, Wikimedia Commons): Wolken von Lance Vanlewen (CC BY-SA 4.0), Reisfeld von Basile Morin (CC BY-SA 4.0),
     Unterwasser von Olivier Dugornay/Ifremer (CC BY 4.0), Doktorfisch von DRVIP93 (CC BY-SA 4.0), Clownfisch von Dorkakiin (CC BY-SA 4.0).
-    <a href="assets/QUELLEN.md">Details</a>
+    Logo: Wikimedia Commons (gemeinfrei), Marke des TV Jahn Rheine. <a href="assets/QUELLEN.md">Details</a><br>
+    Private, inoffizielle Seite, nicht vom TV Jahn Rheine betrieben.
   </footer>
 
 <script>
