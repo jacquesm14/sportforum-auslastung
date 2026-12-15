@@ -44,7 +44,7 @@
   .wasser { position: absolute; left: 0; right: 0; bottom: 0; height: 30vh; background: url(assets/wasser.jpg) center 30% / cover no-repeat;
             -webkit-mask: linear-gradient(180deg, transparent 0, #000 22px); mask: linear-gradient(180deg, transparent 0, #000 22px); }
   .wasser::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 3px; background: rgba(255,255,255,.85); filter: blur(1px); }
-  .insel { position: absolute; right: -12vw; bottom: 0; width: min(96vw, 720px); height: auto; }
+  .insel { position: absolute; right: -12vw; bottom: 0; width: max(min(96vw, 1100px), 46vw); height: auto; }
   .fisch { position: absolute; left: 0; height: auto; animation: schwimmen linear infinite; will-change: transform; filter: drop-shadow(0 4px 6px rgba(0,40,90,.25)); }
   .fisch.tang { width: 92px; bottom: 15vh; animation-duration: 48s; }
   .fisch.clown { width: 54px; bottom: 6vh; animation-duration: 37s; animation-delay: -20s; }
@@ -119,7 +119,7 @@
     <div class="himmel"></div>
     <div class="strahlen"></div>
     <div class="sonne"></div>
-    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="none">
       <defs>
         <linearGradient id="gSchwung1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#7FE0FF" stop-opacity="0"/></linearGradient>
         <linearGradient id="gSchwung2" x1="0" x2="1"><stop offset="0" stop-color="#B8F27A" stop-opacity="0"/><stop offset=".55" stop-color="#C9F7A0" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
