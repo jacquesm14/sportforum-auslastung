@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Schreibt data/widget.json: kleine Zusammenfassung für das iPhone-Widget (letzter Wert, heutiger Verlauf, üblicher Verlauf des Wochentags)."""
+"""Schreibt data/widget.json: kleine Zusammenfassung für das iPhone-Widget (letzter Wert, heutiger Verlauf, üblicher Verlauf des Wochentags, Öffnungszeiten heute in Minuten)."""
 import csv, datetime, json, os
 from zoneinfo import ZoneInfo
+from oeffnungszeiten import offen, zeiten
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CSV = os.path.join(BASE, "data", "auslastung.csv")
@@ -19,6 +20,8 @@ def main():
                 continue
             seen.add((sid, stand))
             t = datetime.datetime.strptime(stand, "%Y-%m-%d %H:%M:%S").replace(tzinfo=TZ)
+            if not offen(sid, t):   # Werte außerhalb der Öffnungszeiten (ältere Daten) ignorieren
+                continue
             per.setdefault(sid, []).append((t, int(r["personen"])))
     now = datetime.datetime.now(TZ)
     heute = now.date()
@@ -42,6 +45,7 @@ def main():
             "name": NAMEN[sid], "wert": v_last, "stand": int(t_last.timestamp() * 1000),
             "heute": [[s, round(sum(v) / len(v))] for s, v in sorted(tage.get(heute, {}).items())],
             "ueblich": ueblich, "tage": n_tage,
+            "offenHeute": [[v, b] for v, b in zeiten(sid, heute)], "offenJetzt": offen(sid, now),
             "max2tage": max((v for t, v in werte if t >= now - datetime.timedelta(days=2)), default=0),
         }
     haupt = "4" if studios.get("4", {}).get("max2tage", 0) >= 5 else "5"

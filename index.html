@@ -11,7 +11,7 @@
     --aero-himmel-1: #DFF3FF; --aero-himmel-2: #9CD3F5; --aero-blau: #1E6FD0; --aero-blau-tief: #0B3F8A;
     --aero-glas: rgba(255,255,255,.55); --aero-glas-rand: rgba(255,255,255,.85);
     --aero-text: #1B2A3A; --aero-text-2: #4D6378; --aero-linie: rgba(30,70,120,.18);
-    --reihe1: #1E6FD0; --reihe2: #3C8F23; --kontext: #A9B8C6; --plot: rgba(255,255,255,.7);
+    --reihe1: #1E6FD0; --reihe2: #3C8F23; --kontext: #A9B8C6; --offen: #12A4C8; --zu: rgba(70,92,115,.16); --plot: rgba(255,255,255,.7);
     --tinte: var(--aero-text); --tinte-2: var(--aero-text-2); --linie: var(--aero-linie);
     --akzent: var(--aero-blau-tief); --grund: #FFFFFF;
     --bg: radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.9), transparent 60%),
@@ -104,6 +104,7 @@
   .uhr text { font-family: var(--schrift); font-variant-numeric: tabular-nums; }
   .info { font-size: 14px; min-height: 22px; text-align: center; font-weight: 600; }
   .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 13px; color: var(--aero-text-2); margin: 4px 0 0; }
+  .legende span.flaeche::before { height: 10px; border-top: 0; background: var(--c); border-radius: 3px; }
   .legende span::before { content: ""; display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 3px solid var(--c); border-radius: 2px; }
   ul.ruhig { list-style: none; padding: 0; margin: 0; }
   ul.ruhig li { padding: 6px 0; border-bottom: 1px solid var(--aero-linie); display: flex; justify-content: space-between; }
@@ -197,7 +198,7 @@
 
   <footer>
     Quelle: <a href="https://www.tvjahnrheine.de/de/fitness/studios/">tvjahnrheine.de</a>, automatisch alle 15 Minuten erfasst
-    (<a href="data/auslastung.csv">Rohdaten</a>). Die Zahl ist der letzte erfasste Wert, nicht live.<br>
+    (<a href="data/auslastung.csv">Rohdaten</a>). Die Zahl ist der letzte erfasste Wert, nicht live. Erfasst wird nur zu den <a href="oeffnungszeiten.json">Öffnungszeiten</a> laut Vereinsseite.<br>
     Bilder (bearbeitet, Wikimedia Commons): Wolken von Lance Vanlewen (CC BY-SA 4.0), Reisfeld von Basile Morin (CC BY-SA 4.0),
     Unterwasser von Olivier Dugornay/Ifremer (CC BY 4.0), Doktorfisch von DRVIP93 (CC BY-SA 4.0), Clownfisch von Dorkakiin (CC BY-SA 4.0).
     Logo: Wikimedia Commons (gemeinfrei), Marke des TV Jahn Rheine. <a href="assets/QUELLEN.md">Details</a><br>
@@ -223,6 +224,38 @@
   let aktivSlot = null;
 
   const pad = n => String(n).padStart(2, "0");
+
+  // Öffnungszeiten (oeffnungszeiten.json, gleiche Regeln wie oeffnungszeiten.py). Ohne Datei: immer offen.
+  let OZ = null;
+  const hm = t => { const [h, m] = t.split(":"); return +h * 60 + +m; };
+  const datumKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  function zeiten(sid, key) {
+    if (!OZ) return [[0, 1440]];
+    const [y, mo, da] = key.split("-").map(Number);
+    const we = [0, 6].includes(new Date(Date.UTC(y, mo - 1, da)).getUTCDay());
+    let plan = null;
+    for (const a of OZ.ausnahmen) if (a.von <= key && key <= a.bis && sid in a) plan = a[sid];
+    if (plan === null && OZ.ferien[sid] && OZ.ferienzeiten.some(([v, b]) => v <= key && key <= b)) plan = OZ.ferien[sid];
+    if (plan === null) plan = OZ.regulaer[sid] || [];
+    if (!Array.isArray(plan)) plan = plan[we ? "wochenende" : "werktag"];
+    return plan.map(([v, b]) => [hm(v), hm(b)]);
+  }
+  const offenUm = (sid, key, min) => zeiten(sid, key).some(([v, b]) => v <= min && min < b);
+  const spanneText = z => z.length ? z.map(([v, b]) => `${pad(Math.floor(v / 60))}:${pad(v % 60)}–${pad(Math.floor(b / 60))}:${pad(b % 60)}`).join(", ") : "geschlossen";
+  // Nächster Kalendertag (ab heute) mit diesem Wochentag
+  function naechsterTag(wd) {
+    const d = new Date();
+    for (let i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) if (d.getDay() === wd) return datumKey(d);
+  }
+  function naechsteOeffnung(sid) {
+    const d = new Date(), jetzt = jetztMin();
+    for (let i = 0; i < 14; i++, d.setDate(d.getDate() + 1)) {
+      const k = datumKey(d);
+      const z = zeiten(sid, k).find(([v]) => i > 0 || v > jetzt);
+      if (z) return { tag: i === 0 ? "heute" : i === 1 ? "morgen" : TAGE_LANG[d.getDay()], min: z[0] };
+    }
+    return null;
+  }
   const slotZeit = s => pad(Math.floor(s * SLOT_MIN / 60)) + ":" + pad(s * SLOT_MIN % 60);
   const heuteKey = (() => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); })();
   const jetztSlot = () => { const d = new Date(); return Math.round((d.getHours() * 60 + d.getMinutes()) / SLOT_MIN) % SLOTS; };
@@ -243,6 +276,7 @@
       if (!m) continue;
       const key = `${m[1]}-${m[2]}-${m[3]}`;
       const min = +m[4] * 60 + +m[5];
+      if (!offenUm(STUDIO, key, min)) continue;   // geschlossen: Quelle zählt nur Restwerte herunter
       const slot = Math.round(min / SLOT_MIN) % SLOTS;
       const wd = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay();
       if (!proTag.has(key)) proTag.set(key, { key, wd, roh: new Map() });
@@ -327,6 +361,23 @@
       el("text", { x: C + 3, y: C - rad(v) + 11, "font-size": 9.5, fill: "var(--tinte-2)" }).textContent = v;
     }
     el("circle", { cx: C, cy: C, r: R0, fill: "none", stroke: "var(--linie)", "stroke-width": 1 });
+    // Öffnungszeiten des gewählten Tages: geschlossen grau, geöffnet als Band am Rand
+    const ozKey = auswahl === "alle" ? null : (auswahl === new Date().getDay() ? heuteKey : naechsterTag(auswahl));
+    const oz = ozKey && OZ ? zeiten(STUDIO, ozKey) : null;
+    if (oz) {
+      const wm = m => m / 1440 * 2 * Math.PI - Math.PI / 2;
+      const pm = (m, r) => [C + r * Math.cos(wm(m)), C + r * Math.sin(wm(m))];
+      const bogen = (a, b, r) => { const [x1, y1] = pm(a, r), [x2, y2] = pm(b, r); return `M${x1.toFixed(1)},${y1.toFixed(1)}A${r},${r} 0 ${b - a > 720 ? 1 : 0} 1 ${x2.toFixed(1)},${y2.toFixed(1)}`; };
+      const zu = []; let ab = 0;
+      for (const [v, b] of oz) { if (v > ab) zu.push([ab, v]); ab = Math.max(ab, b); }
+      if (ab < 1440) zu.push([ab, 1440]);
+      for (const [a, b] of zu) {
+        if (b - a >= 1440) { el("circle", { cx: C, cy: C, r: (R0 + R1) / 2, fill: "none", stroke: "var(--zu)", "stroke-width": R1 - R0 }); continue; }
+        const [ix, iy] = pm(b, R0);
+        el("path", { d: bogen(a, b, R1) + `L${ix.toFixed(1)},${iy.toFixed(1)}A${R0},${R0} 0 ${b - a > 720 ? 1 : 0} 0 ${pm(a, R0).map(q => q.toFixed(1)).join(",")}Z`, fill: "var(--zu)" });
+      }
+      for (const [v, b] of oz) el("path", { d: bogen(v, b, R1 + 4), fill: "none", stroke: "var(--offen)", "stroke-width": 6, "stroke-linecap": "butt" });
+    }
     // Stunden
     for (let h = 0; h < 24; h++) {
       const s = h * 60 / SLOT_MIN, lang = h % 3 === 0;
@@ -366,7 +417,7 @@
 
     // Mitte: aktueller Wert
     el("text", { x: C, y: C - 4, "font-size": 28, "font-weight": 600, fill: "var(--akzent)", "text-anchor": "middle", "dominant-baseline": "central", style: "font-family:var(--schrift)" })
-      .textContent = letzter ? letzter.wert : "–";
+      .textContent = !letzter ? "–" : offenUm(STUDIO, heuteKey, jetztMin()) ? letzter.wert : "zu";
     el("text", { x: C, y: C + 17, "font-size": 9.5, fill: "var(--tinte-2)", "text-anchor": "middle" }).textContent = "jetzt";
 
     // Auswahl-Markierung
@@ -390,20 +441,28 @@
     if (vergleich.length) leg.push(`<span style="--c:var(--reihe1)">Durchschnitt ${tagName} (${vergleich.length} ${vergleich.length === 1 ? "Tag" : "Tage"})</span>`);
     if (zeigeHeute) leg.push(`<span style="--c:var(--reihe2)">heute</span>`);
     if (vergleich.length) leg.push(`<span style="--c:var(--kontext)">einzelne Tage</span>`);
+    if (oz) {
+      const wann = ozKey === heuteKey ? "heute" : `${TAGE_LANG[auswahl]}, ${+ozKey.slice(8)}.${+ozKey.slice(5, 7)}.`;
+      leg.push(`<span style="--c:var(--offen)">geöffnet ${wann}: ${spanneText(oz)}</span>`);
+      if (oz.length) leg.push(`<span class="flaeche" style="--c:var(--zu)">geschlossen</span>`);
+    }
     document.getElementById("legende").innerHTML = leg.join("");
 
-    zeichneText(avg, n, vergleich, heute, zeigeHeute);
+    zeichneText(avg, n, vergleich, heute, zeigeHeute, ozKey);
     zeichneInfo(avg, heute, zeigeHeute);
   }
 
-  function zeichneText(avg, n, vergleich, heute, zeigeHeute) {
+  function zeichneText(avg, n, vergleich, heute, zeigeHeute, ozKey) {
     // Erwartung jetzt (immer für heutigen Wochentag)
     const wdHeute = new Date().getDay();
     const basis = tage.filter(t => t.wd === wdHeute && t.key !== heuteKey);
     const { werte: avgHeute } = mittel(basis);
     const s = letzter && letzter.key === heuteKey ? Math.round(letzter.min / SLOT_MIN) % SLOTS : jetztSlot();
     const e = document.getElementById("erwartung");
-    if (basis.length && avgHeute[s] !== null) {
+    if (!offenUm(STUDIO, heuteKey, jetztMin())) {
+      const n = naechsteOeffnung(STUDIO);
+      e.innerHTML = `Gerade geschlossen.` + (n ? ` Öffnet ${n.tag} um <b>${pad(Math.floor(n.min / 60))}:${pad(n.min % 60)}</b>.` : "");
+    } else if (basis.length && avgHeute[s] !== null) {
       const diff = letzter && letzter.key === heuteKey ? letzter.wert - avgHeute[s] : null;
       let wertung = "";
       if (diff !== null) wertung = Math.abs(diff) < 3 ? " – also normal." : diff > 0 ? ` – heute ${Math.round(diff)} mehr als üblich.` : ` – heute ${Math.round(-diff)} weniger als üblich.`;
@@ -417,7 +476,8 @@
     document.getElementById("ruhig-titel").textContent = `Ruhigste Zeiten ${tagName}`;
     const ul = document.getElementById("ruhig");
     const kandidaten = [];
-    for (let i = 0; i < SLOTS; i++) if (avg[i] !== null && avg[i] > 0) kandidaten.push(i);
+    const ganzOffen = i => !ozKey || (offenUm(STUDIO, ozKey, (i * SLOT_MIN - SLOT_MIN / 2 + 1440) % 1440) && offenUm(STUDIO, ozKey, i * SLOT_MIN + SLOT_MIN / 2 - 1));
+    for (let i = 0; i < SLOTS; i++) if (avg[i] !== null && ganzOffen(i)) kandidaten.push(i);
     if (!vergleich.length || kandidaten.length < 3) {
       ul.innerHTML = `<li class="hinweis"><span>Noch zu wenig Daten. Nach ein paar Tagen steht hier, wann wenig los ist.</span></li>`;
     } else {
@@ -472,12 +532,14 @@
   function kopf() {
     const z = document.getElementById("zahl"), st = document.getElementById("stand");
     if (!letzter) { z.textContent = "–"; st.textContent = "noch keine Daten"; return; }
-    z.textContent = letzter.wert;
+    const zuJetzt = !offenUm(STUDIO, heuteKey, jetztMin());
+    z.textContent = zuJetzt ? "zu" : letzter.wert;
     const [d, t] = letzter.stand.split(" ");
     const [y, mo, da] = d.split("-");
     const tag = d === heuteKey ? "heute" : `${+da}.${+mo}.`;
     const alter = d === heuteKey ? jetztMin() - letzter.min : null;
-    st.textContent = `Stand ${tag} ${t.slice(0, 5)} Uhr` + (alter !== null && alter >= 0 ? ` · vor ${alter} min` : "");
+    st.textContent = zuJetzt ? `Geschlossen · zuletzt ${letzter.wert} (${tag} ${t.slice(0, 5)} Uhr)`
+      : `Stand ${tag} ${t.slice(0, 5)} Uhr` + (alter !== null && alter >= 0 ? ` · vor ${alter} min` : "");
   }
 
   // #demo: simulierte Daten, nur um das Aussehen mit mehreren Wochen zu zeigen
@@ -538,6 +600,7 @@
       return;
     }
     try {
+      if (!OZ) OZ = await fetch("oeffnungszeiten.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
       const r = await fetch("data/auslastung.csv?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error(r.status);
       rohText = await r.text();
