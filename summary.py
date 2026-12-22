@@ -11,6 +11,9 @@ TZ = ZoneInfo("Europe/Berlin")
 NAMEN = {"4": "Sportpark", "5": "Sportforum"}
 SLOT = 15  # Minuten
 
+def mitternacht(tag):
+    return datetime.datetime.combine(tag, datetime.time(), TZ)
+
 def main():
     seen, per = set(), {}
     with open(CSV, encoding="utf-8") as f:
@@ -46,6 +49,9 @@ def main():
             "heute": [[s, round(sum(v) / len(v))] for s, v in sorted(tage.get(heute, {}).items())],
             "ueblich": ueblich, "tage": n_tage,
             "offenHeute": [[v, b] for v, b in zeiten(sid, heute)], "offenJetzt": offen(sid, now),
+            # Öffnungsintervalle ab heute als Zeitstempel (ms): so weiß das Widget auch offline, wann es wieder öffnet
+            "oeffnungen": [[int((mitternacht(heute + datetime.timedelta(days=i)) + datetime.timedelta(minutes=m)).timestamp() * 1000) for m in z]
+                           for i in range(8) for z in zeiten(sid, heute + datetime.timedelta(days=i))],
             "max2tage": max((v for t, v in werte if t >= now - datetime.timedelta(days=2)), default=0),
         }
     haupt = "4" if studios.get("4", {}).get("max2tage", 0) >= 5 else "5"

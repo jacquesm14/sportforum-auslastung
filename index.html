@@ -3,31 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sportforum – Auslastung</title>
+<title>Auslastung TV Jahn Studios</title>
+<meta name="description" content="Wie voll ist es gerade im Sportpark und im Sportforum, und wann ist es ruhig?">
 <meta name="theme-color" content="#DFF3FF">
 <meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <style>
   :root {
+    color-scheme: light only;
     --aero-himmel-1: #DFF3FF; --aero-himmel-2: #9CD3F5; --aero-blau: #1E6FD0; --aero-blau-tief: #0B3F8A;
-    --aero-glas: rgba(255,255,255,.55); --aero-glas-rand: rgba(255,255,255,.85);
-    --aero-text: #1B2A3A; --aero-text-2: #4D6378; --aero-linie: rgba(30,70,120,.18);
-    --reihe1: #1E6FD0; --reihe2: #3C8F23; --kontext: #A9B8C6; --offen: #12A4C8; --zu: rgba(70,92,115,.16); --plot: rgba(255,255,255,.7);
-    --tinte: var(--aero-text); --tinte-2: var(--aero-text-2); --linie: var(--aero-linie);
-    --akzent: var(--aero-blau-tief); --grund: #FFFFFF;
+    --aero-glas: rgba(255,255,255,.68); --aero-glas-rand: rgba(255,255,255,.9);
+    --aero-text: #1B2A3A; --aero-text-2: #3F556A; --aero-linie: rgba(30,70,120,.18);
+    /* Daten: blau = üblich, orange = heute, grün = ruhig (nur dafür) */
+    --ueblich: #1E6FD0; --heute: #E07B00; --ruhig: #4FA52A; --tag: #8FA6BA; --offen: #3FB6F0;
     --bg: radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.9), transparent 60%),
-          radial-gradient(80% 50% at 100% 100%, rgba(123,203,75,.35), transparent 70%),
           linear-gradient(180deg, #DFF3FF 0%, #9CD3F5 55%, #7FC4EE 100%);
-    --titelleiste: linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.45) 50%, rgba(190,225,250,.45) 51%, rgba(220,240,255,.6) 100%);
-    --schatten: 0 8px 24px rgba(10,40,80,.22), 0 1px 3px rgba(10,40,80,.18);
+    --schatten: 0 10px 28px rgba(10,40,80,.2), 0 1px 3px rgba(10,40,80,.16);
     --schrift: "Segoe UI", "Frutiger", "Myriad Pro", "Helvetica Neue", "Noto Sans", Arial, sans-serif;
   }
-  @media (prefers-reduced-transparency: reduce) { :root { --aero-glas: rgba(255,255,255,.95); } }
-  :root { color-scheme: light only; }
+  @media (prefers-reduced-transparency: reduce) { :root { --aero-glas: rgba(255,255,255,.96); } }
   * { box-sizing: border-box; }
-  html { background: #9CD3F5; }
-  body { margin: 0 auto; max-width: 560px; color: var(--aero-text); font-family: var(--schrift); font-size: 16px; line-height: 1.45;
-         min-height: 100vh; position: relative;
-         padding: max(14px, env(safe-area-inset-top)) 14px 120px; font-variant-numeric: tabular-nums; }
+  html { background: #9CD3F5; -webkit-text-size-adjust: 100%; }
+  body { margin: 0 auto; max-width: 560px; min-height: 100vh; position: relative;
+         color: var(--aero-text); font: 400 15px/1.45 var(--schrift); font-variant-numeric: tabular-nums;
+         padding: max(16px, env(safe-area-inset-top)) 14px calc(140px + env(safe-area-inset-bottom)); }
+  button { font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid #FFB000; outline-offset: 2px; }
+  h1, h2, p { margin: 0; }
+
   /* Szene: Himmel, Sonne, Lichtschwünge, Wiese, Blasen */
   .szene { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
   .szene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -57,67 +61,107 @@
            animation: steigen linear infinite; }
   @keyframes steigen { from { transform: translate(0, 0); } 50% { transform: translate(18px, -55vh); } to { transform: translate(-6px, -115vh); } }
   @media (prefers-reduced-motion: reduce) { .blase { display: none; } }
-  .kopfzeile { display: flex; align-items: flex-end; justify-content: space-between; margin: 2px 4px 12px; }
-  .marke { display: flex; align-items: flex-end; gap: 12px; }
-  .logo { height: 34px; width: auto; display: block; margin-bottom: 4px;
-          filter: drop-shadow(0 0 6px rgba(255,255,255,.85)) drop-shadow(0 1px 0 rgba(255,255,255,.9)); }
-  h1 { font-weight: 300; font-size: 32px; letter-spacing: -.3px; line-height: 1.1; margin: 0; color: var(--akzent); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
-  .rubrik { font-size: 12px; color: var(--aero-text-2); margin: 0; }
-  .fenster { background: var(--aero-glas); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
-             border: 1px solid var(--aero-glas-rand); border-radius: 14px; box-shadow: var(--schatten), inset 0 1px 0 rgba(255,255,255,.6);
-             overflow: hidden; margin-bottom: 14px; }
-  @supports not (backdrop-filter: blur(1px)) { .fenster { background: rgba(255,255,255,.88); } }
-  .fenster > .titel { padding: 7px 14px; font-weight: 600; font-size: 14px; color: var(--akzent);
-                      background: var(--titelleiste); border-bottom: 1px solid var(--aero-linie); }
-  .fenster > .titel::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 8px; vertical-align: -1px; border-radius: 50%;
-                              background: radial-gradient(circle at 35% 30%, #fff 0 18%, #7FD3FF 40%, #1E6FD0 85%);
-                              box-shadow: 0 0 0 1px rgba(10,60,140,.35), 0 1px 2px rgba(10,60,140,.3); }
-  .fenster > .titel { position: relative; }
-  .fenster > .titel::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255,255,255,.95); }
-  .fenster > .inhalt { padding: 14px; }
-  .hero { display: flex; align-items: center; gap: 16px; }
-  .zahl { position: relative; flex: 0 0 auto; width: 112px; height: 112px; border-radius: 50%;
-          display: grid; place-items: center; font-weight: 600; font-size: 50px; color: #fff; letter-spacing: -1px;
-          text-shadow: 0 1px 2px rgba(0,40,100,.55);
-          background: radial-gradient(circle at 50% 115%, #9DF0FF 0%, #3FB6F0 30%, #1E6FD0 62%, #0B3F8A 100%);
-          box-shadow: 0 6px 16px rgba(10,60,140,.35), inset 0 -6px 14px rgba(160,240,255,.55), inset 0 2px 3px rgba(255,255,255,.5);
-          border: 1px solid rgba(10,60,140,.45); }
-  .zahl::before { content: ""; position: absolute; left: 14%; right: 14%; top: 5%; height: 44%; border-radius: 50% / 60% 60% 40% 40%;
-                  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.08)); pointer-events: none; }
-  .zahl span { position: relative; }
-  .hero-text .l1 { font-size: 17px; font-weight: 600; }
-  .meta { font-size: 13px; color: var(--aero-text-2); }
-  .erwartung { margin: 12px 0 0; font-size: 15px; }
-  .erwartung b { font-weight: 700; color: var(--akzent); }
-  .chips { display: flex; gap: 5px; margin: 0 0 10px; }
-  .chips button { font: 600 14px var(--schrift); flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0; border-radius: 999px; cursor: pointer;
-                  color: #0B3F8A; border: 1px solid #9DBAD6;
-                  background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FD 48%, #DCEAF7 52%, #EEF5FC 100%);
-                  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 3px rgba(10,60,140,.15); }
-  .chips button[aria-pressed="true"] { color: #fff; border-color: #0F4FA8; text-shadow: 0 1px 1px rgba(0,40,100,.45);
-                  background: linear-gradient(180deg, #8CC8FF 0%, #3E8FE6 48%, #1E6FD0 52%, #2A86E8 100%);
-                  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 6px rgba(10,60,140,.3); }
-  .studios { margin: 0 0 14px; }
-  .studios button { font-size: 13px; }
-  .chips button:focus-visible { outline: 3px solid #FFB000; outline-offset: 2px; }
-  .uhr { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+  .himmel { filter: brightness(1.28) saturate(1.25); }
+  .himmel::after { background: linear-gradient(180deg, rgba(226,246,255,.55), rgba(220,243,255,.1) 60%); }
+
+  /* Kopf */
+  header { display: flex; align-items: center; gap: 12px; margin: 0 4px 14px; }
+  header img { height: 32px; width: auto; display: block; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
+  h1 { font-weight: 300; font-size: 28px; line-height: 1.1; letter-spacing: -.3px; color: var(--aero-blau-tief); text-shadow: 0 1px 0 rgba(255,255,255,.8), 0 0 14px rgba(255,255,255,.8); }
+
+  /* Glasfenster */
+  .fenster { background: var(--aero-glas); border: 1px solid var(--aero-glas-rand); border-radius: 16px; overflow: hidden;
+             backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+             box-shadow: var(--schatten), inset 0 1px 0 #fff; margin-bottom: 14px; }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .fenster { background: rgba(255,255,255,.9); } }
+  .titel { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 16px; border-bottom: 1px solid var(--aero-linie);
+           background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.5) 50%, rgba(190,225,250,.5) 51%, rgba(220,240,255,.65) 100%); }
+  .titel h2 { font-size: 15px; font-weight: 600; color: var(--aero-blau-tief); }
+  .titel h2::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 8px; vertical-align: -1px; border-radius: 50%;
+           background: radial-gradient(circle at 35% 30%, #fff 0 18%, #7FD3FF 40%, #1E6FD0 85%); box-shadow: 0 0 0 1px rgba(10,60,140,.35), 0 1px 2px rgba(10,60,140,.3); }
+  .titel p { margin-left: auto; font-size: 13px; color: var(--aero-text-2); text-align: right; }
+  .inhalt { padding: 16px; }
+
+  /* Studio-Umschalter: zeigt beide Studios auf einen Blick */
+  .studios { display: flex; gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 18px; background: rgba(255,255,255,.55);
+             border: 1px solid var(--aero-glas-rand); box-shadow: inset 0 1px 4px rgba(10,60,140,.22), 0 1px 0 rgba(255,255,255,.8);
+             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .studios button { flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 0 14px;
+             font-size: 15px; font-weight: 600; color: var(--aero-blau-tief); border: 1px solid transparent; border-radius: 14px; background: none; cursor: pointer; }
+  .studios b { font-size: 20px; font-weight: 600; }
+  .studios b.zu { font-size: 13px; }
+  .studios button[aria-pressed="true"], .tage button[aria-pressed="true"] { color: #fff; border-color: #0F4FA8; text-shadow: 0 1px 1px rgba(0,40,100,.5);
+             background: linear-gradient(180deg, #5FA8EE 0%, #2F7FDB 48%, #1A66C4 52%, #2478D8 100%);
+             box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 6px rgba(10,60,140,.3); }
+
+  /* Jetzt */
+  .jetzt { display: flex; align-items: center; gap: 16px; }
+  .kugel { position: relative; flex: 0 0 auto; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center;
+           font-size: 48px; font-weight: 600; letter-spacing: -1px; color: #fff; text-shadow: 0 1px 3px rgba(0,30,80,.7);
+           background: radial-gradient(circle at 50% 118%, #9DF0FF 0%, #3FB6F0 26%, #1E6FD0 56%, #0B3F8A 100%);
+           border: 1px solid rgba(10,60,140,.45); box-shadow: 0 8px 18px rgba(10,60,140,.35), inset 0 -6px 14px rgba(160,240,255,.5), inset 0 2px 3px rgba(255,255,255,.5); }
+  .kugel::before { content: ""; position: absolute; left: 15%; right: 15%; top: 4%; height: 36%; border-radius: 50% / 60% 60% 40% 40%;
+           background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.06)); }
+  .kugel span { position: relative; }
+  .kugel.ruht { font-size: 34px; background: radial-gradient(circle at 50% 118%, #E8F6FF 0%, #9CC3DE 30%, #5F8BAF 62%, #3C6488 100%); }
+  .urteil { font-size: 20px; line-height: 1.2; font-weight: 600; color: var(--aero-blau-tief); text-wrap: balance; }
+  .urteil svg { width: 20px; height: 20px; vertical-align: -3px; margin-right: 6px; }
+  .grund { margin-top: 6px; text-wrap: pretty; }
+  .stand { margin-top: 6px; font-size: 13px; color: var(--aero-text-2); }
+  .lampe { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, #A9E77C 35%, #3C8F23 90%); box-shadow: 0 0 5px rgba(90,190,50,.8); }
+  .lampe.zu { background: radial-gradient(circle at 35% 30%, #fff 0 12%, #C3CFD9 35%, #6B7F91 90%); box-shadow: none; }
+
+  /* Tage und Uhr */
+  .tage { display: flex; gap: 5px; }
+  .tage button { position: relative; flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border-radius: 22px; font-size: 14px; font-weight: 600; cursor: pointer;
+           color: var(--aero-blau-tief); border: 1px solid #9DBAD6; background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FD 48%, #DCEAF7 52%, #EEF5FC 100%);
+           box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(10,60,140,.15); }
+  .tage button.heute::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--heute); }
+  .tage button.heute[aria-pressed="true"]::after { background: #fff; }
+  .tagzeile { margin: 12px 0 4px; text-align: center; text-wrap: balance; }
+  .tagzeile b { font-weight: 600; }
+  .uhr { width: 100%; max-width: 480px; margin: 0 auto; height: auto; display: block; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: crosshair; border-radius: 50%; }
   .uhr text { font-family: var(--schrift); font-variant-numeric: tabular-nums; }
-  .info { font-size: 14px; min-height: 22px; text-align: center; font-weight: 600; }
-  .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 13px; color: var(--aero-text-2); margin: 4px 0 0; }
-  .legende span.flaeche::before { height: 10px; border-top: 0; background: var(--c); border-radius: 3px; }
-  .legende span::before { content: ""; display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 3px solid var(--c); border-radius: 2px; }
-  ul.ruhig { list-style: none; padding: 0; margin: 0; }
-  ul.ruhig li { padding: 6px 0; border-bottom: 1px solid var(--aero-linie); display: flex; justify-content: space-between; }
-  ul.ruhig li:last-child { border-bottom: 0; }
-  details { font-size: 14px; }
-  summary { cursor: pointer; font-weight: 600; color: var(--akzent); }
-  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
-  th { text-align: left; font-weight: 700; font-size: 11px; text-transform: uppercase; color: var(--aero-text-2); }
-  th, td { padding: 3px 6px; border-bottom: 1px solid var(--aero-linie); }
-  td.n, th.n { text-align: right; }
-  footer { margin: 6px 4px 0; font-size: 12px; color: var(--aero-text-2); }
-  footer a { color: inherit; }
-  .hinweis { font-style: italic; color: var(--aero-text-2); }
+  .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 13px; color: var(--aero-text-2); margin-top: 8px; }
+  .legende span::before { content: ""; display: inline-block; width: 16px; height: 4px; vertical-align: middle; margin-right: 6px; border-radius: 2px; background: var(--c); }
+  .legende span.duenn::before { height: 2px; }
+  .legende span.flaeche::before { height: 11px; border: 1px solid #A9B8C6; }
+
+  /* Ruhige Zeiten */
+  .ruhig { list-style: none; margin: -8px 0 0; padding: 0; }
+  .ruhig li + li { border-top: 1px solid var(--aero-linie); }
+  .ruhig button { display: grid; grid-template-columns: 1fr 34% auto; align-items: center; gap: 14px; width: 100%; min-height: 50px; padding: 0; border: 0; background: none; text-align: left; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .ruhig em { font-style: normal; font-size: 15px; font-weight: 400; min-width: 42px; text-align: right; }
+  .schiene { height: 12px; border-radius: 6px; background: rgba(30,70,120,.12); box-shadow: inset 0 1px 2px rgba(0,40,90,.25); overflow: hidden; }
+  .schiene i { display: block; height: 100%; min-width: 12px; border-radius: 6px; background: linear-gradient(180deg, #B9EE8F 0%, #6CC13F 48%, #4FA52A 52%, #67BC3A 100%); }
+  .notiz { font-size: 13px; color: var(--aero-text-2); }
+  .ruhig + .notiz:not(:empty) { margin-top: 8px; }
+
+  details { font-size: 13px; }
+  details + details { border-top: 1px solid var(--aero-linie); }
+  summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--aero-blau-tief); min-height: 44px; display: flex; align-items: center; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; width: 8px; height: 8px; margin: -4px 4px 0 auto; border: solid var(--aero-blau); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  details > p { padding-bottom: 14px; }
+  details a { color: #0F4FA8; }
+  .mehr { padding: 2px 16px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
+  th { font-weight: 600; color: var(--aero-text-2); }
+  th, td { padding: 5px 4px; border-bottom: 1px solid var(--aero-linie); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .fehler { padding: 10px 16px; font-weight: 600; color: #A31F1F; background: rgba(255,255,255,.9); border-radius: 12px; margin-bottom: 14px; }
+  [hidden] { display: none !important; }
+
+  /* Desktop: Uhr links, Antworten rechts */
+  @media (min-width: 900px) {
+    body { max-width: 1020px; padding: 32px 24px 120px; }
+    header { margin-bottom: 18px; } h1 { font-size: 34px; } header img { height: 40px; }
+    main { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 16px; align-items: start; }
+    main > *, main > .fenster, main > .studios { margin: 0; grid-column: 2; }
+    main > .fenster.verlauf { grid-column: 1; grid-row: 1 / span 4; }
+  }
 </style>
 </head>
 <body>
@@ -146,471 +190,410 @@
     <div class="blase" style="left:84%;width:20px;height:20px;animation-duration:33s;animation-delay:-3s"></div>
     <div class="blase" style="left:92%;width:12px;height:12px;animation-duration:26s;animation-delay:-17s"></div>
   </div>
-  <div class="kopfzeile">
-    <div class="marke">
-      <img class="logo" src="assets/tvjahn-logo.png" alt="TV Jahn Rheine" width="96" height="34">
-      <h1>Sportforum</h1>
-    </div>
-    <p class="rubrik">Auslastung</p>
-  </div>
 
-  <div class="chips studios" id="studios" role="group" aria-label="Studio"></div>
+  <header>
+    <img src="assets/tvjahn-logo.png" alt="TV Jahn Rheine" width="90" height="32">
+    <h1>Auslastung</h1>
+  </header>
 
-  <section class="fenster">
-    <div class="titel">Gerade im Studio</div>
-    <div class="inhalt">
-      <div class="hero">
-        <div class="zahl"><span id="zahl">–</span></div>
-        <div class="hero-text">
-          <div class="l1">Personen trainieren gerade</div>
-          <div class="meta" id="stand">lade Daten …</div>
+  <p class="fehler" id="fehler" role="status" hidden></p>
+
+  <main>
+    <div class="studios" id="studios" role="group" aria-label="Studio wählen"></div>
+
+    <section class="fenster" aria-labelledby="jetzt-titel">
+      <div class="titel"><h2 id="jetzt-titel">Jetzt</h2><p id="status"></p></div>
+      <div class="inhalt jetzt">
+        <div class="kugel" id="kugel"><span id="zahl">…</span></div>
+        <div>
+          <p class="urteil" id="urteil">Lade Daten</p>
+          <p class="grund" id="grund"></p>
+          <p class="stand" id="stand"></p>
         </div>
       </div>
-      <p class="erwartung" id="erwartung"></p>
-    </div>
-  </section>
+    </section>
 
-  <section class="fenster">
-    <div class="titel">Tagesverlauf als 24-Stunden-Uhr</div>
-    <div class="inhalt">
-      <div class="chips" id="chips" role="group" aria-label="Wochentag"></div>
-      <svg class="uhr" id="uhr" viewBox="0 0 400 400" role="img" aria-label="Auslastung im Tagesverlauf als 24-Stunden-Uhr"></svg>
-      <div class="info" id="info" aria-live="polite">Tippe auf die Uhr für einen Zeitpunkt.</div>
-      <div class="legende" id="legende"></div>
-    </div>
-  </section>
+    <section class="fenster verlauf" aria-labelledby="verlauf-titel">
+      <div class="titel"><h2 id="verlauf-titel">Tagesverlauf</h2></div>
+      <div class="inhalt">
+        <div class="tage" id="tage" role="group" aria-label="Wochentag wählen"></div>
+        <p class="tagzeile" id="tagzeile"></p>
+        <svg class="uhr" id="uhr" viewBox="0 0 400 400" tabindex="0" role="slider" aria-label="Uhrzeit auf der 24-Stunden-Uhr" aria-valuemin="0" aria-valuemax="47" aria-valuenow="0"></svg>
+        <div class="legende" id="legende"></div>
+      </div>
+    </section>
 
-  <section class="fenster">
-    <div class="titel" id="ruhig-titel">Ruhigste Zeiten</div>
-    <div class="inhalt">
-      <ul class="ruhig" id="ruhig"></ul>
-    </div>
-  </section>
+    <section class="fenster" aria-labelledby="ruhig-titel">
+      <div class="titel"><h2 id="ruhig-titel">Ruhigste Zeiten</h2></div>
+      <div class="inhalt">
+        <ul class="ruhig" id="ruhig"></ul>
+        <p class="notiz" id="ruhig-notiz"></p>
+      </div>
+    </section>
 
-  <section class="fenster">
-    <div class="inhalt">
+    <section class="fenster mehr" aria-label="Weitere Angaben">
+      <details><summary>Alle Werte als Tabelle</summary><table id="tabelle"></table></details>
       <details>
-        <summary>Werte als Tabelle</summary>
-        <table id="tabelle"></table>
+        <summary>Quellen und Bilder</summary>
+        <p>Private, inoffizielle Seite, nicht vom TV Jahn Rheine betrieben. Zahlen von
+        <a href="https://www.tvjahnrheine.de/de/fitness/studios/">tvjahnrheine.de</a>, alle 15 Minuten zu den
+        <a href="oeffnungszeiten.json">Öffnungszeiten</a> erfasst (<a href="data/auslastung.csv">Rohdaten</a>).</p>
+        <p>Bilder bearbeitet, von Wikimedia Commons: Wolken von Lance Vanlewen (CC BY-SA 4.0), Reisfeld von Basile Morin (CC BY-SA 4.0),
+        Unterwasser von Olivier Dugornay/Ifremer (CC BY 4.0), Doktorfisch von DRVIP93 (CC BY-SA 4.0), Clownfisch von Dorkakiin (CC BY-SA 4.0).
+        Logo gemeinfrei, Marke des TV Jahn Rheine. <a href="assets/QUELLEN.md">Details</a></p>
       </details>
-    </div>
-  </section>
-
-  <footer>
-    Quelle: <a href="https://www.tvjahnrheine.de/de/fitness/studios/">tvjahnrheine.de</a>, automatisch alle 15 Minuten erfasst
-    (<a href="data/auslastung.csv">Rohdaten</a>). Die Zahl ist der letzte erfasste Wert, nicht live. Erfasst wird nur zu den <a href="oeffnungszeiten.json">Öffnungszeiten</a> laut Vereinsseite.<br>
-    Bilder (bearbeitet, Wikimedia Commons): Wolken von Lance Vanlewen (CC BY-SA 4.0), Reisfeld von Basile Morin (CC BY-SA 4.0),
-    Unterwasser von Olivier Dugornay/Ifremer (CC BY 4.0), Doktorfisch von DRVIP93 (CC BY-SA 4.0), Clownfisch von Dorkakiin (CC BY-SA 4.0).
-    Logo: Wikimedia Commons (gemeinfrei), Marke des TV Jahn Rheine. <a href="assets/QUELLEN.md">Details</a><br>
-    Private, inoffizielle Seite, nicht vom TV Jahn Rheine betrieben.
-  </footer>
+    </section>
+  </main>
 
 <script>
 (() => {
   const STUDIOS = { "4": "Sportpark", "5": "Sportforum" };   // 4 = Hauptstudio
-  let STUDIO = null;      // null = automatisch
-  let rohText = "";
-  const SLOT_MIN = 30, SLOTS = 1440 / SLOT_MIN;
-  const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-  const TAGE_LANG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  const REIHENFOLGE = [1, 2, 3, 4, 5, 6, 0];
-  const C = 200, R0 = 44, R1 = 168;
-  const svg = document.getElementById("uhr");
-  const NS = "http://www.w3.org/2000/svg";
-
-  let tage = [];        // [{key, wd, slots: Map(slot -> wert)}]
-  let letzter = null;   // {wert, stamp: Date-ähnlich}
-  let auswahl = new Date().getDay();
-  let aktivSlot = null;
-
+  const KURZ = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  const LANG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  const MONATE = ["Jan.", "Feb.", "März", "April", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."];
+  const SLOT = 30, SLOTS = 1440 / SLOT;   // Slot i = [i*30, i*30+30) Minuten
+  const DEMO = location.hash === "#demo";
+  const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, "0");
+  const uhrzeit = m => pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+
+  // Zeit immer in Rheine, egal wo das Handy gerade ist
+  const BERLIN = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  function jetzt() {
+    const p = {}; for (const { type, value } of BERLIN.formatToParts(new Date())) p[type] = value;
+    return { key: `${p.year}-${p.month}-${p.day}`, min: +p.hour * 60 + +p.minute };
+  }
+  const alsUTC = key => new Date(key + "T00:00:00Z");
+  const plus = (key, n) => { const d = alsUTC(key); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const wtag = key => alsUTC(key).getUTCDay();
+  const datum = key => `${+key.slice(8)}. ${MONATE[+key.slice(5, 7) - 1]}`;   // „22. Dez.“
 
   // Öffnungszeiten (oeffnungszeiten.json, gleiche Regeln wie oeffnungszeiten.py). Ohne Datei: immer offen.
   let OZ = null;
   const hm = t => { const [h, m] = t.split(":"); return +h * 60 + +m; };
-  const datumKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   function zeiten(sid, key) {
     if (!OZ) return [[0, 1440]];
-    const [y, mo, da] = key.split("-").map(Number);
-    const we = [0, 6].includes(new Date(Date.UTC(y, mo - 1, da)).getUTCDay());
     let plan = null;
     for (const a of OZ.ausnahmen) if (a.von <= key && key <= a.bis && sid in a) plan = a[sid];
     if (plan === null && OZ.ferien[sid] && OZ.ferienzeiten.some(([v, b]) => v <= key && key <= b)) plan = OZ.ferien[sid];
     if (plan === null) plan = OZ.regulaer[sid] || [];
-    if (!Array.isArray(plan)) plan = plan[we ? "wochenende" : "werktag"];
+    if (!Array.isArray(plan)) plan = plan[[0, 6].includes(wtag(key)) ? "wochenende" : "werktag"];
     return plan.map(([v, b]) => [hm(v), hm(b)]);
   }
   const offenUm = (sid, key, min) => zeiten(sid, key).some(([v, b]) => v <= min && min < b);
-  const spanneText = z => z.length ? z.map(([v, b]) => `${pad(Math.floor(v / 60))}:${pad(v % 60)}–${pad(Math.floor(b / 60))}:${pad(b % 60)}`).join(", ") : "geschlossen";
-  // Nächster Kalendertag (ab heute) mit diesem Wochentag
-  function naechsterTag(wd) {
-    const d = new Date();
-    for (let i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) if (d.getDay() === wd) return datumKey(d);
-  }
-  function naechsteOeffnung(sid) {
-    const d = new Date(), jetzt = jetztMin();
-    for (let i = 0; i < 14; i++, d.setDate(d.getDate() + 1)) {
-      const k = datumKey(d);
-      const z = zeiten(sid, k).find(([v]) => i > 0 || v > jetzt);
-      if (z) return { tag: i === 0 ? "heute" : i === 1 ? "morgen" : TAGE_LANG[d.getDay()], min: z[0] };
+  const slotOffen = (oz, i) => oz.some(([v, b]) => v <= i * SLOT && (i + 1) * SLOT <= b);
+  function naechsteOeffnung(sid, n) {
+    for (let i = 0; i < 14; i++) {
+      const key = plus(n.key, i), z = zeiten(sid, key).find(([v]) => i > 0 || v > n.min);
+      if (z) return { wann: i === 0 ? "" : i === 1 ? "morgen " : LANG[wtag(key)] + " ", min: z[0] };
     }
     return null;
   }
-  const slotZeit = s => pad(Math.floor(s * SLOT_MIN / 60)) + ":" + pad(s * SLOT_MIN % 60);
-  const heuteKey = (() => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); })();
-  const jetztSlot = () => { const d = new Date(); return Math.round((d.getHours() * 60 + d.getMinutes()) / SLOT_MIN) % SLOTS; };
-  const jetztMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 
-  function parse(text) {
-    const zeilen = text.replace(/^﻿/, "").trim().split(/\r?\n/).slice(1);
-    const proTag = new Map();
+  // ---------- Daten ----------
+  let daten = null;                 // {sid: {tage: Map(key -> [[min, wert]]), letzter}}
+  let studio = "4", tag = wtag(jetzt().key), wahl = null;   // tag: 0–6 oder "alle"; wahl: Slot auf der Uhr
+
+  function lies(text) {
+    const out = {}; for (const id in STUDIOS) out[id] = { tage: new Map(), letzter: null };
     const gesehen = new Set();
-    for (const z of zeilen) {
-      const f = z.split(",");
-      if (f.length < 5) continue;
+    for (const z of text.trim().split(/\r?\n/).slice(1)) {
+      const f = z.split(","); if (f.length < 5) continue;
       const stand = f[1], id = f[2].replace(/\D/g, ""), wert = parseInt(f[f.length - 1], 10);
-      if (id !== STUDIO || !Number.isFinite(wert)) continue;
-      if (gesehen.has(stand)) continue;          // gleicher Quellstand doppelt abgerufen
-      gesehen.add(stand);
-      const m = stand.match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
-      if (!m) continue;
-      const key = `${m[1]}-${m[2]}-${m[3]}`;
-      const min = +m[4] * 60 + +m[5];
-      if (!offenUm(STUDIO, key, min)) continue;   // geschlossen: Quelle zählt nur Restwerte herunter
-      const slot = Math.round(min / SLOT_MIN) % SLOTS;
-      const wd = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay();
-      if (!proTag.has(key)) proTag.set(key, { key, wd, roh: new Map() });
-      const t = proTag.get(key);
-      if (!t.roh.has(slot)) t.roh.set(slot, []);
-      t.roh.get(slot).push(wert);
-      if (!letzter || stand > letzter.stand) letzter = { stand, wert, key, min };
+      if (!out[id] || !Number.isFinite(wert) || gesehen.has(id + stand)) continue;
+      gesehen.add(id + stand);
+      const m = stand.match(/^(\d{4}-\d\d-\d\d) (\d\d):(\d\d)/); if (!m) continue;
+      const key = m[1], min = +m[2] * 60 + +m[3];
+      if (!offenUm(id, key, min)) continue;   // geschlossen: Quelle zählt nur Restwerte herunter
+      const s = out[id];
+      if (!s.tage.has(key)) s.tage.set(key, []);
+      s.tage.get(key).push([min, wert]);
+      if (!s.letzter || stand > s.letzter.stand) s.letzter = { stand, key, min, wert };
     }
-    tage = [...proTag.values()].sort((a, b) => a.key < b.key ? -1 : 1).map(t => ({
-      key: t.key, wd: t.wd,
-      slots: new Map([...t.roh].map(([s, v]) => [s, v.reduce((a, b) => a + b, 0) / v.length]))
-    }))
-    // Tage, an denen das Studio zu war (nur Nullen), verfälschen den Durchschnitt
-    .filter(t => t.key === heuteKey || Math.max(...t.slots.values()) > 0);
-  }
-
-  function mittel(liste) {
-    const out = new Array(SLOTS).fill(null), n = new Array(SLOTS).fill(0);
-    const sum = new Array(SLOTS).fill(0);
-    for (const t of liste) for (const [s, v] of t.slots) { sum[s] += v; n[s]++; }
-    for (let s = 0; s < SLOTS; s++) if (n[s]) out[s] = sum[s] / n[s];
-    return { werte: out, n };
-  }
-
-  const gefiltert = () => auswahl === "alle" ? tage : tage.filter(t => t.wd === auswahl);
-
-  // Geometrie
-  const winkel = s => (s / SLOTS) * 2 * Math.PI - Math.PI / 2;
-  const pol = (s, r) => [C + r * Math.cos(winkel(s)), C + r * Math.sin(winkel(s))];
-  function el(name, attrs, parent = svg) {
-    const e = document.createElementNS(NS, name);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    parent.appendChild(e); return e;
-  }
-  function pfad(punkte) {   // Catmull-Rom -> Bézier, Segmente bei Lücken > 1 Slot
-    if (!punkte.length) return "";
-    const segs = [[punkte[0]]];
-    for (let i = 1; i < punkte.length; i++) {
-      if (punkte[i].s - punkte[i - 1].s > 2) segs.push([]);
-      segs[segs.length - 1].push(punkte[i]);
+    for (const id in out) for (const [k, p] of out[id].tage) {
+      p.sort((a, b) => a[0] - b[0]);
+      if (Math.max(...p.map(q => q[1])) === 0 && k !== jetzt().key) out[id].tage.delete(k);   // Tag war zu
     }
-    let d = "";
-    for (const seg of segs) {
-      const p = seg.map(q => q.xy);
-      if (p.length === 1) { d += `M${p[0][0] - 0.01},${p[0][1]}L${p[0][0]},${p[0][1]}`; continue; }
-      d += `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
-      for (let i = 0; i < p.length - 1; i++) {
-        const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
-        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-        d += `C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-      }
+    return out;
+  }
+  // Halbstundenmittel je Tag, dann über die Tage
+  function mittel(listen) {
+    const sum = Array(SLOTS).fill(0), n = Array(SLOTS).fill(0);
+    for (const punkte of listen) {
+      const je = {}; for (const [m, v] of punkte) (je[Math.floor(m / SLOT)] ??= []).push(v);
+      for (const s in je) { sum[s] += je[s].reduce((a, b) => a + b, 0) / je[s].length; n[s]++; }
+    }
+    return { avg: sum.map((v, i) => n[i] ? v / n[i] : null), n };
+  }
+  const vergleichstage = (sid, wd, heuteKey) => [...daten[sid].tage].filter(([k]) => k !== heuteKey && (wd === "alle" || wtag(k) === wd)).map(([, p]) => p);
+
+  // ---------- Jetzt ----------
+  const ICON = {
+    runter: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#3C8F23"/><path d="M10 5v9M6 10.5l4 4 4-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    gleich: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#1E6FD0"/><path d="M6 8h8M6 12h8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    hoch: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#C62828"/><path d="M10 15V6M6 9.5l4-4 4 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+  const aktuell = (sid, n) => { const l = daten[sid].letzter; return l && l.key === n.key ? l : null; };
+
+  function zeigeJetzt(n) {
+    const offen = offenUm(studio, n.key, n.min), l = aktuell(studio, n), oz = zeiten(studio, n.key);
+    const kugel = $("kugel"), alter = l ? n.min - l.min : null;
+    $("jetzt-titel").textContent = "Jetzt im " + STUDIOS[studio];
+    kugel.classList.toggle("ruht", !offen || !l);
+    if (!offen) {
+      const o = naechsteOeffnung(studio, n);
+      $("status").innerHTML = '<span class="lampe zu"></span>Geschlossen';
+      $("zahl").textContent = "zu";
+      $("urteil").textContent = o ? `Öffnet ${o.wann}um ${uhrzeit(o.min)}` : "Geschlossen";
+      const p = daten[studio].tage.get(n.key);
+      const sp = p && p.reduce((a, b) => b[1] > a[1] ? b : a);
+      $("grund").textContent = sp ? `Heute waren höchstens ${sp[1]} Personen da, um ${uhrzeit(sp[0])}.` : "";
+      $("stand").textContent = "";
+      return;
+    }
+    const bis = oz.find(([v, b]) => v <= n.min && n.min < b)[1];
+    $("status").innerHTML = `<span class="lampe"></span>Geöffnet bis ${uhrzeit(bis % 1440)}`;
+    if (!l) {
+      $("zahl").textContent = "–"; $("urteil").textContent = "Noch kein Wert von heute";
+      $("grund").textContent = "Die Zahl wird alle 15 Minuten geholt."; $("stand").textContent = "";
+      return;
+    }
+    $("zahl").textContent = l.wert;
+    const wd = wtag(n.key), { avg } = mittel(vergleichstage(studio, wd, n.key)), soll = avg[Math.floor(l.min / SLOT)];
+    if (soll === null) {
+      $("urteil").textContent = l.wert === 1 ? "1 Person trainiert" : `${l.wert} Personen trainieren`;
+      $("grund").textContent = `Für ${LANG[wd]} um diese Zeit fehlt noch ein Vergleich.`;
+    } else {
+      const diff = l.wert - soll, u = Math.abs(diff) < 3 ? ["gleich", "Wie üblich"] : diff < 0 ? ["runter", "Ruhiger als üblich"] : ["hoch", "Voller als üblich"];
+      $("urteil").innerHTML = ICON[u[0]] + u[1];
+      $("grund").textContent = `${l.wert} ${l.wert === 1 ? "Person" : "Personen"}, sonst ${LANG[wd].toLowerCase()}s um diese Zeit etwa ${Math.round(soll)}.`;
+    }
+    $("stand").textContent = alter > 45 ? `Achtung, Stand ${uhrzeit(l.min)} Uhr: seitdem kam kein neuer Wert.` : `Stand ${uhrzeit(l.min)} Uhr`;
+  }
+
+  // ---------- Uhr ----------
+  const NS = "http://www.w3.org/2000/svg", C = 200, R0 = 62, R1 = 162, svg = $("uhr");
+  const w = m => m / 1440 * 2 * Math.PI - Math.PI / 2;
+  const pol = (m, r) => [+(C + r * Math.cos(w(m))).toFixed(1), +(C + r * Math.sin(w(m))).toFixed(1)];
+  function el(name, attrs, text) { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; svg.appendChild(e); return e; }
+  const bogen = (a, b, r) => `M${pol(a, r)}A${r},${r} 0 ${b - a > 720 ? 1 : 0} 1 ${pol(b, r)}`;
+  const sektor = (a, b) => `${bogen(a, b, R1)}L${pol(b, R0)}A${R0},${R0} 0 ${b - a > 720 ? 1 : 0} 0 ${pol(a, R0)}Z`;
+  // Punkte [min, wert] in Abschnitte ohne große Lücke teilen
+  function abschnitte(p, luecke) { const out = []; for (const q of p) { const s = out[out.length - 1]; if (s && q[0] - s[s.length - 1][0] <= luecke) s.push(q); else out.push([q]); } return out; }
+  function kurve(p, rad) {   // Catmull-Rom -> Bézier
+    const x = p.map(([m, v]) => pol(m, rad(v))); let d = "M" + x[0];
+    if (x.length === 1) return d + "l.01,0";
+    for (let i = 0; i < x.length - 1; i++) {
+      const a = x[i - 1] || x[i], b = x[i], c = x[i + 1], e = x[i + 2] || c;
+      d += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)},${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)},${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c}`;
     }
     return d;
   }
+  const DEFS = `<radialGradient id="uGlas" cx=".5" cy=".4" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".75" stop-color="#F0F9FF" stop-opacity=".9"/><stop offset="1" stop-color="#CBE7FA" stop-opacity=".9"/></radialGradient>
+    <linearGradient id="uRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#E3ECF3"/><stop offset="1" stop-color="#B9CAD8"/></linearGradient>
+    <linearGradient id="uGlanz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="uLinse" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#EAF6FF"/><stop offset="1" stop-color="#A9D6F4"/></radialGradient>
+    <filter id="uSchatten" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0A2850" flood-opacity=".28"/></filter>`;
 
-  function zeichne() {
-    svg.textContent = "";
-    const liste = gefiltert();
-    const vergleich = liste.filter(t => t.key !== heuteKey);
-    const { werte: avg, n } = mittel(vergleich.length ? vergleich : liste);
-    const heute = tage.find(t => t.key === heuteKey);
-    const zeigeHeute = heute && (auswahl === "alle" || auswahl === heute.wd);
-
-    let max = 0;
-    for (const t of liste) for (const v of t.slots.values()) max = Math.max(max, v);
-    if (zeigeHeute) for (const v of heute.slots.values()) max = Math.max(max, v);
-    const schritt = max > 60 ? 20 : 10;
-    const skalaMax = Math.max(schritt * 2, Math.ceil(max * 1.08 / schritt) * schritt);
-    const rad = v => R0 + (R1 - R0) * v / skalaMax;
-
-    const defs = el("defs", {});
-    defs.innerHTML = `<radialGradient id="gZiffer" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".92"/><stop offset=".8" stop-color="#E4F3FF" stop-opacity=".8"/><stop offset="1" stop-color="#BFE2FA" stop-opacity=".85"/></radialGradient>
-      <linearGradient id="gRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#9CCDEF"/><stop offset="1" stop-color="#3A86C8"/></linearGradient>
-      <linearGradient id="gGlanz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
-    const dunkel = false;
-    el("circle", { cx: C, cy: C, r: R1 + 4, fill: "none", stroke: "url(#gRing)", "stroke-width": 5, opacity: dunkel ? .5 : .9 });
-    el("circle", { cx: C, cy: C, r: R1, fill: dunkel ? "var(--plot)" : "url(#gZiffer)" });
-    // Gitter: Ringe
-    for (let v = schritt; v <= skalaMax; v += schritt) {
-      el("circle", { cx: C, cy: C, r: rad(v), fill: "none", stroke: "var(--linie)", "stroke-width": 1 });
-      el("text", { x: C + 3, y: C - rad(v) + 11, "font-size": 9.5, fill: "var(--tinte-2)" }).textContent = v;
+  let bild = null;   // Berechnetes für die aktuelle Auswahl
+  function rechne(n) {
+    const wdHeute = wtag(n.key), istHeute = tag === wdHeute;
+    const key = tag === "alle" ? null : plus(n.key, (tag - wdHeute + 7) % 7);
+    const oz = key ? zeiten(studio, key) : null;
+    const listen = vergleichstage(studio, tag, n.key), { avg, n: anzahl } = mittel(listen);
+    const heute = istHeute || tag === "alle" ? daten[studio].tage.get(n.key) || [] : [];
+    const heuteSlots = mittel([heute]).avg;
+    // Ruhigste vier halbe Stunden, nur komplett geöffnet, heute nur noch kommende; Nachbarn werden zusammengefasst
+    let k = [];
+    for (let i = 0; i < SLOTS; i++) if (avg[i] !== null && (!oz || slotOffen(oz, i))) k.push(i);
+    const spitze = k.length ? k.reduce((a, b) => avg[b] > avg[a] ? b : a) : null, voll = spitze === null ? 1 : Math.max(1, avg[spitze]);
+    const genug = k.length >= 6;
+    if (istHeute) k = k.filter(i => i * SLOT >= n.min);
+    const ruhig = [];
+    if (genug) for (const i of k.sort((a, b) => avg[a] - avg[b]).slice(0, 4).sort((a, b) => a - b)) {
+      const r = ruhig[ruhig.length - 1];
+      if (r && r.bis === i) { r.bis = i + 1; r.w.push(avg[i]); } else ruhig.push({ von: i, bis: i + 1, w: [avg[i]] });
     }
-    el("circle", { cx: C, cy: C, r: R0, fill: "none", stroke: "var(--linie)", "stroke-width": 1 });
-    // Öffnungszeiten des gewählten Tages: geschlossen grau, geöffnet als Band am Rand
-    const ozKey = auswahl === "alle" ? null : (auswahl === new Date().getDay() ? heuteKey : naechsterTag(auswahl));
-    const oz = ozKey && OZ ? zeiten(STUDIO, ozKey) : null;
+    return { n, istHeute, key, oz, listen, avg, anzahl, heute, heuteSlots, ruhig, genug, spitze, voll };
+  }
+
+  function zeichneUhr() {
+    const { n, istHeute, oz, listen, avg, heute, heuteSlots, ruhig, spitze } = bild;
+    svg.textContent = ""; el("defs", {}).innerHTML = DEFS;
+    let max = 0; for (const [, p] of daten[studio].tage) for (const [, v] of p) max = Math.max(max, v);   // Skala je Studio fest: Tage bleiben vergleichbar
+    const schritt = max > 40 ? 20 : 10, oben = Math.max(schritt * 2, Math.ceil(max / schritt) * schritt), rad = v => R0 + (R1 - R0 - 4) * v / oben;
+
+    el("circle", { cx: C, cy: C, r: R1 + 5, fill: "none", stroke: "url(#uRing)", "stroke-width": 11, filter: "url(#uSchatten)" });
+    el("circle", { cx: C, cy: C, r: R1, fill: "url(#uGlas)" });
+    for (let v = schritt; v <= oben; v += schritt) el("circle", { cx: C, cy: C, r: rad(v), fill: "none", stroke: "#1E4678", "stroke-opacity": .16 });
+
+    for (const p of listen) for (const s of abschnitte(p, 75)) el("path", { d: kurve(s, rad), fill: "none", stroke: "var(--tag)", "stroke-width": 1.2, opacity: listen.length > 1 ? .75 : 0 });
+    const ap = avg.map((v, i) => [i * SLOT + SLOT / 2, v]).filter(q => q[1] !== null);
+    for (const s of abschnitte(ap, 60)) {
+      const d = kurve(s, rad), a = s[0][0], b = s[s.length - 1][0];
+      if (s.length > 1) el("path", { d: `${d}L${pol(b, R0)}A${R0},${R0} 0 ${b - a > 720 ? 1 : 0} 0 ${pol(a, R0)}Z`, fill: "var(--ueblich)", "fill-opacity": .13 });
+      el("path", { d, fill: "none", stroke: "var(--ueblich)", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    }
+    for (const s of abschnitte(heute, 75)) el("path", { d: kurve(s, rad), fill: "none", stroke: "var(--heute)", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" });
+
+    // Geschlossen: Milchglas über den Daten. Rand: geöffnet blau, ruhig grün
     if (oz) {
-      const wm = m => m / 1440 * 2 * Math.PI - Math.PI / 2;
-      const pm = (m, r) => [C + r * Math.cos(wm(m)), C + r * Math.sin(wm(m))];
-      const bogen = (a, b, r) => { const [x1, y1] = pm(a, r), [x2, y2] = pm(b, r); return `M${x1.toFixed(1)},${y1.toFixed(1)}A${r},${r} 0 ${b - a > 720 ? 1 : 0} 1 ${x2.toFixed(1)},${y2.toFixed(1)}`; };
       const zu = []; let ab = 0;
-      for (const [v, b] of oz) { if (v > ab) zu.push([ab, v]); ab = Math.max(ab, b); }
+      for (const [v, b] of oz) { if (v > ab) zu.push([ab, v]); ab = b; }
       if (ab < 1440) zu.push([ab, 1440]);
-      for (const [a, b] of zu) {
-        if (b - a >= 1440) { el("circle", { cx: C, cy: C, r: (R0 + R1) / 2, fill: "none", stroke: "var(--zu)", "stroke-width": R1 - R0 }); continue; }
-        const [ix, iy] = pm(b, R0);
-        el("path", { d: bogen(a, b, R1) + `L${ix.toFixed(1)},${iy.toFixed(1)}A${R0},${R0} 0 ${b - a > 720 ? 1 : 0} 0 ${pm(a, R0).map(q => q.toFixed(1)).join(",")}Z`, fill: "var(--zu)" });
-      }
-      for (const [v, b] of oz) el("path", { d: bogen(v, b, R1 + 4), fill: "none", stroke: "var(--offen)", "stroke-width": 6, "stroke-linecap": "butt" });
+      if (!oz.length) el("circle", { cx: C, cy: C, r: (R0 + R1) / 2, fill: "none", stroke: "#D3DFE9", "stroke-opacity": .8, "stroke-width": R1 - R0 });
+      else for (const [a, b] of zu) el("path", { d: sektor(a, b), fill: "#D3DFE9", "fill-opacity": .8 });
+      for (const [v, b] of oz) el("path", { d: bogen(v, Math.min(b, 1439.9), R1 + 5), fill: "none", stroke: "var(--offen)", "stroke-width": 7 });
     }
-    // Stunden
+    for (const r of ruhig) el("path", { d: bogen(r.von * SLOT, r.bis * SLOT, R1 + 5), fill: "none", stroke: "var(--ruhig)", "stroke-width": 11 });
+
+    for (let v = schritt; v <= oben; v += schritt) el("text", { x: C, y: C - rad(v) + 13, "font-size": 12, fill: "var(--aero-text-2)", "text-anchor": "middle" }, v);
     for (let h = 0; h < 24; h++) {
-      const s = h * 60 / SLOT_MIN, lang = h % 3 === 0;
-      const [x1, y1] = pol(s, R1 + 2), [x2, y2] = pol(s, R1 + (lang ? 9 : 5));
-      el("line", { x1, y1, x2, y2, stroke: "var(--tinte-2)", "stroke-width": lang ? 1.2 : 0.8 });
-      if (lang) {
-        const [x, y] = pol(s, R1 + 21);
-        el("text", { x, y, "font-size": 12, fill: "var(--tinte-2)", "text-anchor": "middle", "dominant-baseline": "central" }).textContent = h;
+      const g = h % 3 === 0, [x1, y1] = pol(h * 60, R1 + (g ? 0 : 3)), [x2, y2] = pol(h * 60, R1 + 10);
+      el("line", { x1, y1, x2, y2, stroke: "#0B3F8A", "stroke-opacity": g ? .7 : .35, "stroke-width": g ? 1.6 : 1 });
+      if (g) { const [x, y] = pol(h * 60, R1 + 25); el("text", { x, y, "font-size": 15, "font-weight": 600, fill: "var(--aero-text)", "text-anchor": "middle", "dominant-baseline": "central" }, h); }
+    }
+    el("ellipse", { cx: C, cy: C - R1 * .55, rx: R1 * .74, ry: R1 * .38, fill: "url(#uGlanz)", opacity: .5, "pointer-events": "none" });
+
+    if (istHeute) {   // Zeiger: jetzt
+      const [x1, y1] = pol(n.min, R0), [x2, y2] = pol(n.min, R1 + 10);
+      el("line", { x1, y1, x2, y2, stroke: "var(--heute)", "stroke-width": 2, "stroke-dasharray": "2 5", "stroke-linecap": "round" });
+      if (heute.length) { const [m, v] = heute[heute.length - 1], [cx, cy] = pol(m, rad(v)); el("circle", { cx, cy, r: 6.5, fill: "var(--heute)", stroke: "#fff", "stroke-width": 2.5 }); }
+    }
+
+    // Linse in der Mitte: gewählte Zeit, sonst die Spitze des Tages
+    const heuteSpitze = heuteSlots.reduce((a, v, i) => v !== null && (a === null || v > heuteSlots[a]) ? i : a, null);
+    const s = wahl ?? spitze ?? heuteSpitze, zu = s !== null && oz && !oz.some(([v, b]) => v < (s + 1) * SLOT && s * SLOT < b);
+    if (s !== null && !(oz && !oz.length && wahl === null)) {
+      const m = s * SLOT + SLOT / 2;
+      if (wahl !== null) { const [x1, y1] = pol(m, R0), [x2, y2] = pol(m, R1); el("line", { x1, y1, x2, y2, stroke: "#0B3F8A", "stroke-width": 2 }); }
+      if (!zu && avg[s] !== null) { const [cx, cy] = pol(m, rad(avg[s])); el("circle", { cx, cy, r: 6, fill: "var(--ueblich)", stroke: "#fff", "stroke-width": 2.5 }); }
+    }
+    el("circle", { cx: C, cy: C, r: R0 - 2, fill: "url(#uLinse)", stroke: "#8DBEE2", filter: "url(#uSchatten)" });
+    const t = (y, size, text, o = {}) => el("text", { x: C, y: C + y, "font-size": size, fill: "var(--aero-text-2)", "text-anchor": "middle", "dominant-baseline": "central", ...o }, text);
+    const gross = { "font-weight": 600, fill: "var(--aero-blau-tief)" };
+    let sprich;
+    if (oz && !oz.length) { t(-4, 32, "zu", gross); t(22, 14, "ganzen Tag"); sprich = "ganzen Tag geschlossen"; }
+    else if (s === null) { t(-8, 15, "Noch keine"); t(11, 15, "Daten"); sprich = "noch keine Daten"; }
+    else {
+      const von = uhrzeit(s * SLOT), h = heuteSlots[s], a = avg[s];
+      t(-31, 14, wahl === null ? `Spitze ${von}` : von + " Uhr", { "font-weight": 600, fill: "var(--aero-text)" });
+      if (zu) { t(-2, 32, "zu", gross); }
+      else {
+        t(-3, 36, a !== null ? Math.round(a) : h !== null ? Math.round(h) : "–", gross);
+        t(21, 14, a !== null ? "üblich" : h !== null ? "heute" : "kein Wert");
+        if (a !== null && h !== null) t(40, 14, `heute ${Math.round(h)}`, { "font-weight": 600, fill: "#A65A00" });
       }
+      sprich = `${von} Uhr: ` + (zu ? "geschlossen" : [a !== null && `üblich ${Math.round(a)}`, h !== null && `heute ${Math.round(h)}`].filter(Boolean).join(", ") || "kein Wert");
     }
+    svg.setAttribute("aria-valuenow", s ?? 0); svg.setAttribute("aria-valuetext", sprich);
+  }
 
-    // Einzelne Tage (Kontext)
-    for (const t of liste) {
-      if (t.key === heuteKey) continue;
-      const pts = [...t.slots].sort((a, b) => a[0] - b[0]).map(([s, v]) => ({ s, xy: pol(s, rad(v)) }));
-      el("path", { d: pfad(pts), fill: "none", stroke: "var(--kontext)", "stroke-width": 1, "stroke-linecap": "round", opacity: .8 });
-    }
-    // Durchschnitt
-    const avgPts = [];
-    for (let s = 0; s < SLOTS; s++) if (avg[s] !== null) avgPts.push({ s, xy: pol(s, rad(avg[s])) });
-    if (vergleich.length) el("path", { d: pfad(avgPts), fill: "none", stroke: "var(--reihe1)", "stroke-width": 3.2, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    // Heute
-    if (zeigeHeute) {
-      const pts = [...heute.slots].sort((a, b) => a[0] - b[0]).map(([s, v]) => ({ s, xy: pol(s, rad(v)) }));
-      el("path", { d: pfad(pts), fill: "none", stroke: "var(--reihe2)", "stroke-width": 2, "stroke-linecap": "round" });
-    }
-
-    el("ellipse", { cx: C, cy: C - R1 * .52, rx: R1 * .78, ry: R1 * .42, fill: "url(#gGlanz)", opacity: dunkel ? .12 : .45, "pointer-events": "none" });
-    // Zeiger: jetzt
-    const sJetzt = jetztMin() / SLOT_MIN;
-    const [hx, hy] = pol(sJetzt, R1 + 2), [ix, iy] = pol(sJetzt, R0);
-    el("line", { x1: ix, y1: iy, x2: hx, y2: hy, stroke: "var(--tinte)", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: .6 });
-    if (letzter && letzter.key === heuteKey && zeigeHeute) {
-      const [lx, ly] = pol(letzter.min / SLOT_MIN, rad(letzter.wert));
-      el("circle", { cx: lx, cy: ly, r: 5, fill: "var(--reihe2)", stroke: "var(--grund)", "stroke-width": 2 });
-    }
-
-    // Mitte: aktueller Wert
-    el("text", { x: C, y: C - 4, "font-size": 28, "font-weight": 600, fill: "var(--akzent)", "text-anchor": "middle", "dominant-baseline": "central", style: "font-family:var(--schrift)" })
-      .textContent = !letzter ? "–" : offenUm(STUDIO, heuteKey, jetztMin()) ? letzter.wert : "zu";
-    el("text", { x: C, y: C + 17, "font-size": 9.5, fill: "var(--tinte-2)", "text-anchor": "middle" }).textContent = "jetzt";
-
-    // Auswahl-Markierung
-    if (aktivSlot !== null) {
-      const [ax, ay] = pol(aktivSlot, R1), [bx, by] = pol(aktivSlot, R0);
-      el("line", { x1: bx, y1: by, x2: ax, y2: ay, stroke: "var(--akzent)", "stroke-width": 1.2 });
-      if (avg[aktivSlot] !== null) {
-        const [mx, my] = pol(aktivSlot, rad(avg[aktivSlot]));
-        el("circle", { cx: mx, cy: my, r: 5, fill: "var(--reihe1)", stroke: "var(--grund)", "stroke-width": 2 });
-      }
-      const hv = zeigeHeute ? heute.slots.get(aktivSlot) : undefined;
-      if (hv !== undefined) {
-        const [tx, ty] = pol(aktivSlot, rad(hv));
-        el("circle", { cx: tx, cy: ty, r: 4.5, fill: "var(--reihe2)", stroke: "var(--grund)", "stroke-width": 2 });
-      }
-    }
-
-    // Legende
-    const tagName = auswahl === "alle" ? "alle Tage" : TAGE_LANG[auswahl];
+  function zeigeTag() {
+    const { n, istHeute, key, oz, listen, avg, anzahl, heute, heuteSlots, ruhig, genug, voll } = bild;
+    $("tagzeile").innerHTML = key ? `<b>${istHeute ? "Heute" : LANG[tag]}, ${datum(key)}</b> · ` + (oz.length ? oz.map(z => z.map(m => uhrzeit(m % 1440)).join("–")).join(", ") : "geschlossen") : "<b>Alle Wochentage zusammen</b>";
     const leg = [];
-    if (vergleich.length) leg.push(`<span style="--c:var(--reihe1)">Durchschnitt ${tagName} (${vergleich.length} ${vergleich.length === 1 ? "Tag" : "Tage"})</span>`);
-    if (zeigeHeute) leg.push(`<span style="--c:var(--reihe2)">heute</span>`);
-    if (vergleich.length) leg.push(`<span style="--c:var(--kontext)">einzelne Tage</span>`);
-    if (oz) {
-      const wann = ozKey === heuteKey ? "heute" : `${TAGE_LANG[auswahl]}, ${+ozKey.slice(8)}.${+ozKey.slice(5, 7)}.`;
-      leg.push(`<span style="--c:var(--offen)">geöffnet ${wann}: ${spanneText(oz)}</span>`);
-      if (oz.length) leg.push(`<span class="flaeche" style="--c:var(--zu)">geschlossen</span>`);
-    }
-    document.getElementById("legende").innerHTML = leg.join("");
+    if (avg.some(v => v !== null)) leg.push('<span style="--c:var(--ueblich)">üblich</span>');
+    if (heute.length) leg.push('<span style="--c:var(--heute)">heute</span>');
+    if (listen.length > 1) leg.push('<span class="duenn" style="--c:var(--tag)">einzelne Tage</span>');
+    if (ruhig.length) leg.push('<span style="--c:var(--ruhig)">ruhig</span>');
+    if (oz) leg.push('<span class="flaeche" style="--c:#D3DFE9">geschlossen</span>');
+    $("legende").innerHTML = leg.join("");
 
-    zeichneText(avg, n, vergleich, heute, zeigeHeute, ozKey);
-    zeichneInfo(avg, heute, zeigeHeute);
+    $("ruhig-titel").textContent = istHeute ? "Heute noch am ruhigsten" : tag === "alle" ? "Am ruhigsten über alle Tage" : `Am ruhigsten am ${LANG[tag]}`;
+    $("ruhig").innerHTML = ruhig.map(r => {
+      const m = r.w.reduce((a, b) => a + b, 0) / r.w.length;
+      return `<li><button data-slot="${r.von}"><span>${uhrzeit(r.von * SLOT)}–${uhrzeit(r.bis * SLOT % 1440)}</span><span class="schiene" aria-hidden="true"><i style="width:${Math.round(m / voll * 100)}%"></i></span><em>Ø ${Math.round(m)}</em></button></li>`;
+    }).join("");
+    const c = listen.length, name = tag === "alle" ? "" : LANG[tag];
+    $("ruhig-notiz").textContent = oz && !oz.length ? "An diesem Tag ist geschlossen."
+      : !genug ? `Noch zu wenig Daten${name ? ` für ${name}` : ""}. Hier stehen die Zeiten nach der ersten erfassten Woche.`
+      : !ruhig.length ? "Heute kommt keine volle halbe Stunde mehr."
+      : tag === "alle" ? `Aus ${c} Tagen.` : c < 3 ? `Erst ${c} ${name}${c > 1 ? "e" : ""} erfasst, also nur ein grober Anhalt.` : `Aus ${c} erfassten Tagen.`;
+
+    const z = [];
+    for (let i = 0; i < SLOTS; i++) if (avg[i] !== null || heuteSlots[i] !== null)
+      z.push(`<tr><td>${uhrzeit(i * SLOT)}</td><td>${avg[i] === null ? "–" : Math.round(avg[i])}</td><td>${heuteSlots[i] === null ? "–" : Math.round(heuteSlots[i])}</td><td>${anzahl[i] || "–"}</td></tr>`);
+    $("tabelle").innerHTML = "<tr><th>Ab</th><th>Üblich</th><th>Heute</th><th>Tage erfasst</th></tr>" + z.join("");
   }
 
-  function zeichneText(avg, n, vergleich, heute, zeigeHeute, ozKey) {
-    // Erwartung jetzt (immer für heutigen Wochentag)
-    const wdHeute = new Date().getDay();
-    const basis = tage.filter(t => t.wd === wdHeute && t.key !== heuteKey);
-    const { werte: avgHeute } = mittel(basis);
-    const s = letzter && letzter.key === heuteKey ? Math.round(letzter.min / SLOT_MIN) % SLOTS : jetztSlot();
-    const e = document.getElementById("erwartung");
-    if (!offenUm(STUDIO, heuteKey, jetztMin())) {
-      const n = naechsteOeffnung(STUDIO);
-      e.innerHTML = `Gerade geschlossen.` + (n ? ` Öffnet ${n.tag} um <b>${pad(Math.floor(n.min / 60))}:${pad(n.min % 60)}</b>.` : "");
-    } else if (basis.length && avgHeute[s] !== null) {
-      const diff = letzter && letzter.key === heuteKey ? letzter.wert - avgHeute[s] : null;
-      let wertung = "";
-      if (diff !== null) wertung = Math.abs(diff) < 3 ? " – also normal." : diff > 0 ? ` – heute ${Math.round(diff)} mehr als üblich.` : ` – heute ${Math.round(-diff)} weniger als üblich.`;
-      e.innerHTML = `Üblich an einem ${TAGE_LANG[wdHeute]} um ${slotZeit(s)}: <b>${Math.round(avgHeute[s])}</b>${wertung}`;
-    } else {
-      e.innerHTML = `<span class="hinweis">Für ${TAGE_LANG[wdHeute]} gibt es noch keinen Vergleichswert. Die Erwartung erscheint nach der ersten vollen Woche.</span>`;
-    }
+  // ---------- Bedienung ----------
+  function zeigeStudios(n) {
+    $("studios").innerHTML = Object.keys(STUDIOS).map(id => {
+      const offen = offenUm(id, n.key, n.min), l = aktuell(id, n);
+      return `<button data-id="${id}" aria-pressed="${id === studio}">${STUDIOS[id]} <b class="${offen ? "" : "zu"}">${offen ? l ? l.wert : "–" : "zu"}</b></button>`;
+    }).join("");
+  }
+  function zeigeTage(n) {
+    const h = wtag(n.key);
+    $("tage").innerHTML = [1, 2, 3, 4, 5, 6, 0, "alle"].map(d => `<button data-tag="${d}" class="${d === h ? "heute" : ""}" aria-pressed="${d === tag}" aria-label="${d === "alle" ? "Alle Tage" : LANG[d] + (d === h ? ", heute" : "")}">${d === "alle" ? "Alle" : KURZ[d]}</button>`).join("");
+  }
+  function zeige() {
+    if (!daten) return;
+    const n = jetzt(); bild = rechne(n);
+    // Fokus über das Neuzeichnen der Knöpfe retten
+    const f = document.activeElement, merk = f && f.dataset && (f.dataset.id ? `[data-id="${f.dataset.id}"]` : f.dataset.tag ? `[data-tag="${f.dataset.tag}"]` : f.dataset.slot ? `[data-slot="${f.dataset.slot}"]` : null);
+    zeigeStudios(n); zeigeTage(n); zeigeJetzt(n); zeichneUhr(); zeigeTag();
+    if (merk) document.querySelector(merk)?.focus({ preventScroll: true });
+  }
+  $("studios").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; studio = b.dataset.id; wahl = null; try { localStorage.setItem("studio", studio + "|" + Date.now()); } catch {} zeige(); });
+  $("tage").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tag = b.dataset.tag === "alle" ? "alle" : +b.dataset.tag; wahl = null; zeige(); });
+  $("ruhig").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; wahl = +b.dataset.slot; zeichneUhr();
+    const r = svg.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) svg.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
 
-    // Ruhigste Zeiten
-    const tagName = auswahl === "alle" ? "über alle Tage" : `am ${TAGE_LANG[auswahl]}`;
-    document.getElementById("ruhig-titel").textContent = `Ruhigste Zeiten ${tagName}`;
-    const ul = document.getElementById("ruhig");
-    const kandidaten = [];
-    const ganzOffen = i => !ozKey || (offenUm(STUDIO, ozKey, (i * SLOT_MIN - SLOT_MIN / 2 + 1440) % 1440) && offenUm(STUDIO, ozKey, i * SLOT_MIN + SLOT_MIN / 2 - 1));
-    for (let i = 0; i < SLOTS; i++) if (avg[i] !== null && ganzOffen(i)) kandidaten.push(i);
-    if (!vergleich.length || kandidaten.length < 3) {
-      ul.innerHTML = `<li class="hinweis"><span>Noch zu wenig Daten. Nach ein paar Tagen steht hier, wann wenig los ist.</span></li>`;
-    } else {
-      const top = kandidaten.sort((a, b) => avg[a] - avg[b]).slice(0, 4).sort((a, b) => a - b);
-      ul.innerHTML = top.map(i => `<li><span>${slotZeit(i)} Uhr</span><span class="sans">Ø ${Math.round(avg[i])}</span></li>`).join("");
-    }
+  function waehle(ev) {
+    const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse()), dx = p.x - C, dy = p.y - C, r = Math.hypot(dx, dy);
+    const neu = r < R0 || r > 200 ? null : Math.floor(((Math.atan2(dy, dx) + Math.PI / 2 + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * SLOTS) % SLOTS;
+    if (neu !== wahl && bild) { wahl = neu; zeichneUhr(); }
+  }
+  svg.addEventListener("click", waehle);
+  svg.addEventListener("pointermove", ev => { if (ev.pointerType === "mouse" || ev.buttons) waehle(ev); });
+  svg.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse" && bild) { wahl = null; zeichneUhr(); } });
+  svg.addEventListener("keydown", ev => {
+    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[ev.key];
+    if (!bild || (!d && ev.key !== "Escape")) return;
+    ev.preventDefault(); wahl = d ? ((wahl ?? bild.spitze ?? Math.floor(bild.n.min / SLOT)) + d + SLOTS) % SLOTS : null; zeichneUhr();
+  });
 
-    // Tabelle
-    const rows = [];
-    for (let i = 0; i < SLOTS; i++) {
-      const h = zeigeHeute ? heute.slots.get(i) : undefined;
-      if (avg[i] === null && h === undefined) continue;
-      rows.push(`<tr><td>${slotZeit(i)}</td><td class="n">${avg[i] === null || !vergleich.length ? "–" : Math.round(avg[i])}</td><td class="n">${n[i] || "–"}</td><td class="n">${h === undefined ? "–" : Math.round(h)}</td></tr>`);
-    }
-    document.getElementById("tabelle").innerHTML = `<tr><th>Zeit</th><th class="n">Ø</th><th class="n">Tage</th><th class="n">Heute</th></tr>` + rows.join("");
+  // Manuelle Studiowahl gilt 12 Stunden. Sonst Sportpark, sobald dort in den letzten 2 Tagen mind. 5 Personen waren
+  function waehleStudio() {
+    try { const [id, zeit] = (localStorage.getItem("studio") || "").split("|"); if (STUDIOS[id] && Date.now() - zeit < 12 * 3600e3) return id; } catch {}
+    const ab = plus(jetzt().key, -2);
+    return [...daten["4"].tage].some(([k, p]) => k >= ab && p.some(q => q[1] >= 5)) ? "4" : "5";
   }
 
-  function zeichneInfo(avg, heute, zeigeHeute) {
-    const info = document.getElementById("info");
-    if (aktivSlot === null) { info.textContent = "Tippe auf die Uhr für einen Zeitpunkt."; return; }
-    const teile = [`${slotZeit(aktivSlot)} Uhr`];
-    teile.push(avg[aktivSlot] !== null && tage.some(t => t.key !== heuteKey) ? `Ø ${Math.round(avg[aktivSlot])}` : "kein Ø");
-    const h = zeigeHeute ? heute.slots.get(aktivSlot) : undefined;
-    if (h !== undefined) teile.push(`heute ${Math.round(h)}`);
-    info.textContent = teile.join(" · ");
-  }
-
-  function slotAusEvent(ev) {
-    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
-    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-    const dx = p.x - C, dy = p.y - C;
-    if (Math.hypot(dx, dy) < R0 * 0.6) return null;
-    let a = Math.atan2(dy, dx) + Math.PI / 2; if (a < 0) a += 2 * Math.PI;
-    return Math.round(a / (2 * Math.PI) * SLOTS) % SLOTS;
-  }
-  svg.addEventListener("pointermove", ev => { const s = slotAusEvent(ev); if (s !== aktivSlot) { aktivSlot = s; zeichne(); } });
-  svg.addEventListener("pointerdown", ev => { aktivSlot = slotAusEvent(ev); zeichne(); });
-  svg.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") { aktivSlot = null; zeichne(); } });
-
-  function chips() {
-    const box = document.getElementById("chips");
-    const opts = [...REIHENFOLGE.map(d => [d, TAGE[d]]), ["alle", "Alle"]];
-    box.innerHTML = "";
-    for (const [v, label] of opts) {
-      const b = document.createElement("button");
-      b.textContent = label; b.setAttribute("aria-pressed", String(v === auswahl));
-      b.onclick = () => { auswahl = v; chips(); zeichne(); };
-      box.appendChild(b);
-    }
-  }
-
-  function kopf() {
-    const z = document.getElementById("zahl"), st = document.getElementById("stand");
-    if (!letzter) { z.textContent = "–"; st.textContent = "noch keine Daten"; return; }
-    const zuJetzt = !offenUm(STUDIO, heuteKey, jetztMin());
-    z.textContent = zuJetzt ? "zu" : letzter.wert;
-    const [d, t] = letzter.stand.split(" ");
-    const [y, mo, da] = d.split("-");
-    const tag = d === heuteKey ? "heute" : `${+da}.${+mo}.`;
-    const alter = d === heuteKey ? jetztMin() - letzter.min : null;
-    st.textContent = zuJetzt ? `Geschlossen · zuletzt ${letzter.wert} (${tag} ${t.slice(0, 5)} Uhr)`
-      : `Stand ${tag} ${t.slice(0, 5)} Uhr` + (alter !== null && alter >= 0 ? ` · vor ${alter} min` : "");
-  }
-
-  // #demo: simulierte Daten, nur um das Aussehen mit mehreren Wochen zu zeigen
-  const DEMO = location.hash === "#demo";
-  function demoCsv() {
-    let out = "abgerufen,stand_quelle,studio_id,studio,personen\n";
-    const now = new Date();
-    for (let d = 21; d >= 0; d--) {
-      const t = new Date(now); t.setDate(t.getDate() - d);
-      const wd = t.getDay(), we = wd === 0 || wd === 6;
-      for (let m = 6 * 60; m <= 23 * 60; m += 15) {
-        if (d === 0 && m > jetztMin()) break;
-        const h = m / 60;
-        const base = we ? 14 * Math.exp(-((h - 11) ** 2) / 8) + 4
-                        : 9 * Math.exp(-((h - 8) ** 2) / 2) + 26 * Math.exp(-((h - 18.3) ** 2) / 3.5) + 5;
-        const v = Math.max(0, Math.round(base * (0.8 + 0.4 * Math.random()) + (Math.random() - 0.5) * 4));
-        const k = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(Math.floor(m / 60))}:${pad(m % 60)}:00`;
-        out += `${k},${k},5,Fitness-Studio im Sportforum,${v}\n`;
+  // #demo: simulierte Wochen, nur um das Aussehen mit vielen Daten zu zeigen
+  function demo() {
+    const n = jetzt(); let out = "kopf\n", z = 7; const zufall = () => (z = z * 16807 % 2147483647) / 2147483647;
+    for (const id in STUDIOS) for (let d = 28; d >= 0; d--) {
+      const key = plus(n.key, -d), we = [0, 6].includes(wtag(key)), f = (id === "4" ? 1.3 : 1) * (.8 + .4 * zufall());
+      for (let m = 380; m < 1330; m += 15) {
+        if (d === 0 && m > n.min) break;
+        const h = m / 60, v = we ? 20 * Math.exp(-((h - 12) ** 2) / 9) + 3 : 9 * Math.exp(-((h - 9.5) ** 2) / 2) + 26 * Math.exp(-((h - 18.3) ** 2) / 4) + 4;
+        out += `x,${key} ${uhrzeit(m)}:00,${id},x,${Math.max(0, Math.round(v * f + (zufall() - .5) * 4))}\n`;
       }
     }
     return out;
   }
 
-  // Hauptstudio (Sportpark) bevorzugen, sobald dort in den letzten 2 Tagen mind. 5 Personen gleichzeitig waren (einzelne Mitarbeiter beim Umbau zählen nicht)
-  function hauptstudioOffen(text) {
-    const grenze = new Date(Date.now() - 2 * 864e5);
-    const g = `${grenze.getFullYear()}-${pad(grenze.getMonth() + 1)}-${pad(grenze.getDate())}`;
-    return text.split(/\r?\n/).some(z => { const f = z.split(","); return f.length >= 5 && f[2].replace(/\D/g, "") === "4" && f[1] >= g && parseInt(f[f.length - 1], 10) >= 5; });
-  }
-  function aktivesStudio() {
-    // Manuelle Wahl gilt 12 Stunden, danach wieder automatisch
-    const [gewaehlt, zeit] = (localStorage.getItem("studio") || "").split("|");
-    if (STUDIOS[gewaehlt] && Date.now() - Number(zeit) < 12 * 3600e3) return gewaehlt;
-    return hauptstudioOffen(rohText) ? "4" : "5";
-  }
-  function studioUmschalter() {
-    const box = document.getElementById("studios");
-    box.innerHTML = "";
-    for (const id of ["4", "5"]) {
-      const b = document.createElement("button");
-      b.textContent = STUDIOS[id] + (id === "4" ? " (Hauptstudio)" : "");
-      b.setAttribute("aria-pressed", String(id === STUDIO));
-      b.onclick = () => { localStorage.setItem("studio", id + "|" + Date.now()); auswerten(); };
-      box.appendChild(b);
-    }
-    document.querySelector("h1").textContent = STUDIOS[STUDIO];
-    document.title = STUDIOS[STUDIO] + " – Auslastung";
-  }
-  function auswerten() {
-    STUDIO = aktivesStudio();
-    letzter = null; parse(rohText); studioUmschalter(); kopf(); zeichne();
-  }
-
   async function laden() {
-    if (DEMO) {
-      rohText = demoCsv(); auswerten();
-      document.querySelector(".rubrik").textContent = "DEMO · simulierte Daten";
-      return;
-    }
     try {
-      if (!OZ) OZ = await fetch("oeffnungszeiten.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
-      const r = await fetch("data/auslastung.csv?t=" + Date.now(), { cache: "no-store" });
-      if (!r.ok) throw new Error(r.status);
-      rohText = await r.text();
-      auswerten();
+      if (!OZ) OZ = await fetch("oeffnungszeiten.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+      let text;
+      if (DEMO) { text = demo(); document.querySelector("h1").textContent = "Demo"; }
+      else { const r = await fetch("data/auslastung.csv?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(r.status); text = await r.text(); }
+      daten = lies(text); studio = waehleStudio();
+      $("fehler").hidden = !DEMO; if (DEMO) $("fehler").textContent = "Demo mit simulierten Daten"; zeige();
     } catch (e) {
-      document.getElementById("stand").textContent = "Daten konnten nicht geladen werden.";
+      console.error(e);
+      $("fehler").textContent = daten ? "Keine Verbindung. Du siehst den letzten geladenen Stand." : "Die Daten konnten nicht geladen werden. Neuer Versuch in einer Minute.";
+      $("fehler").hidden = false;
+      if (!daten) { $("zahl").textContent = "–"; $("urteil").textContent = "Keine Daten"; }
     }
   }
-  chips(); zeichne(); laden();
-  setInterval(laden, 5 * 60 * 1000);
+  laden();
+  let takt = 0;
+  setInterval(() => { if (document.hidden) return; if (++takt % 5 === 0 || !daten) laden(); else zeige(); }, 60e3);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) laden(); });
 })();
 </script>
