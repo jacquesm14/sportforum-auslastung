@@ -427,12 +427,17 @@
     el("circle", { cx: C, cy: C, r: R1, fill: "url(#uGlas)" });
     for (let v = schritt; v <= oben; v += schritt) el("circle", { cx: C, cy: C, r: rad(v), fill: "none", stroke: "#1E4678", "stroke-opacity": .16 });
 
+    // Balken je halbe Stunde: Länge = Höhe. Gleich breit statt keilförmig, damit außen nichts größer wirkt. Ruhige Zeiten grün, ohne Vergleich die Werte von heute
+    const hatAvg = avg.some(v => v !== null), istRuhig = i => ruhig.some(r => r.von <= i && i < r.bis);
+    (hatAvg ? avg : heuteSlots).forEach((v, i) => {
+      if (v === null) return;
+      const m = i * SLOT + SLOT / 2, [x1, y1] = pol(m, R0), [x2, y2] = pol(m, rad(v));
+      el("line", { x1, y1, x2, y2, stroke: !hatAvg ? "var(--heute)" : istRuhig(i) ? "var(--ruhig)" : "var(--ueblich)", "stroke-opacity": istRuhig(i) ? .6 : .32, "stroke-width": 6 });
+    });
     for (const p of listen) for (const s of abschnitte(p, 75)) el("path", { d: kurve(s, rad), fill: "none", stroke: "var(--tag)", "stroke-width": 1.2, opacity: listen.length > 1 ? .75 : 0 });
     const ap = avg.map((v, i) => [i * SLOT + SLOT / 2, v]).filter(q => q[1] !== null);
     for (const s of abschnitte(ap, 60)) {
-      const d = kurve(s, rad), a = s[0][0], b = s[s.length - 1][0];
-      if (s.length > 1) el("path", { d: `${d}L${pol(b, R0)}A${R0},${R0} 0 ${b - a > 720 ? 1 : 0} 0 ${pol(a, R0)}Z`, fill: "var(--ueblich)", "fill-opacity": .13 });
-      el("path", { d, fill: "none", stroke: "var(--ueblich)", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round" });
+      el("path", { d: kurve(s, rad), fill: "none", stroke: "var(--ueblich)", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" });
     }
     for (const s of abschnitte(heute, 75)) el("path", { d: kurve(s, rad), fill: "none", stroke: "var(--heute)", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" });
 
